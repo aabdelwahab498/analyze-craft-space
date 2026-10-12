@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- All backend HTTP goes through `src/lib/api/client.ts` + typed modules in `src/lib/api/`; pages never call fetch directly — keeps the proposed FastAPI contract in one place.
+- Failed or unconfigured API calls surface `ApiError` states; never fall back to mock data — the platform must not fabricate analytical results.
+- Domain types live in `src/types/domain.ts`; pure validation/business logic lives outside components (e.g. `src/features/*/draft.ts`) so it can be tested.
+- App shell (sidebar + top bar) wraps `<Outlet />` in `__root.tsx`; nav items are defined once in `src/components/layout/nav.ts`.

@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ComparisonRouteImport } from './routes/comparison'
+import { Route as EvidenceRouteImport } from './routes/evidence'
+import { Route as MethodologyRouteImport } from './routes/methodology'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as RisksRouteImport } from './routes/risks'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AnalysesIndexRouteImport } from './routes/analyses.index'
+import { Route as AnalysesIdRouteImport } from './routes/analyses.$id'
+import { Route as AnalysesNewRouteImport } from './routes/analyses.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComparisonRoute = ComparisonRouteImport.update({
+  id: '/comparison',
+  path: '/comparison',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvidenceRoute = EvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodologyRoute = MethodologyRouteImport.update({
+  id: '/methodology',
+  path: '/methodology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RisksRoute = RisksRouteImport.update({
+  id: '/risks',
+  path: '/risks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesIndexRoute = AnalysesIndexRouteImport.update({
+  id: '/analyses/',
+  path: '/analyses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesIdRoute = AnalysesIdRouteImport.update({
+  id: '/analyses/$id',
+  path: '/analyses/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesNewRoute = AnalysesNewRouteImport.update({
+  id: '/analyses/new',
+  path: '/analyses/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/comparison': typeof ComparisonRoute
+  '/evidence': typeof EvidenceRoute
+  '/methodology': typeof MethodologyRoute
+  '/reports': typeof ReportsRoute
+  '/risks': typeof RisksRoute
+  '/settings': typeof SettingsRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/': typeof AnalysesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/comparison': typeof ComparisonRoute
+  '/evidence': typeof EvidenceRoute
+  '/methodology': typeof MethodologyRoute
+  '/reports': typeof ReportsRoute
+  '/risks': typeof RisksRoute
+  '/settings': typeof SettingsRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses': typeof AnalysesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/comparison': typeof ComparisonRoute
+  '/evidence': typeof EvidenceRoute
+  '/methodology': typeof MethodologyRoute
+  '/reports': typeof ReportsRoute
+  '/risks': typeof RisksRoute
+  '/settings': typeof SettingsRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/': typeof AnalysesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/comparison'
+    | '/evidence'
+    | '/methodology'
+    | '/reports'
+    | '/risks'
+    | '/settings'
+    | '/analyses/$id'
+    | '/analyses/new'
+    | '/analyses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/comparison'
+    | '/evidence'
+    | '/methodology'
+    | '/reports'
+    | '/risks'
+    | '/settings'
+    | '/analyses/$id'
+    | '/analyses/new'
+    | '/analyses'
+  id:
+    | '__root__'
+    | '/'
+    | '/comparison'
+    | '/evidence'
+    | '/methodology'
+    | '/reports'
+    | '/risks'
+    | '/settings'
+    | '/analyses/$id'
+    | '/analyses/new'
+    | '/analyses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ComparisonRoute: typeof ComparisonRoute
+  EvidenceRoute: typeof EvidenceRoute
+  MethodologyRoute: typeof MethodologyRoute
+  ReportsRoute: typeof ReportsRoute
+  RisksRoute: typeof RisksRoute
+  SettingsRoute: typeof SettingsRoute
+  AnalysesIdRoute: typeof AnalysesIdRoute
+  AnalysesNewRoute: typeof AnalysesNewRoute
+  AnalysesIndexRoute: typeof AnalysesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comparison': {
+      id: '/comparison'
+      path: '/comparison'
+      fullPath: '/comparison'
+      preLoaderRoute: typeof ComparisonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evidence': {
+      id: '/evidence'
+      path: '/evidence'
+      fullPath: '/evidence'
+      preLoaderRoute: typeof EvidenceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methodology': {
+      id: '/methodology'
+      path: '/methodology'
+      fullPath: '/methodology'
+      preLoaderRoute: typeof MethodologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/risks': {
+      id: '/risks'
+      path: '/risks'
+      fullPath: '/risks'
+      preLoaderRoute: typeof RisksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/': {
+      id: '/analyses/'
+      path: '/analyses'
+      fullPath: '/analyses/'
+      preLoaderRoute: typeof AnalysesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$id': {
+      id: '/analyses/$id'
+      path: '/analyses/$id'
+      fullPath: '/analyses/$id'
+      preLoaderRoute: typeof AnalysesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/new': {
+      id: '/analyses/new'
+      path: '/analyses/new'
+      fullPath: '/analyses/new'
+      preLoaderRoute: typeof AnalysesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ComparisonRoute: ComparisonRoute,
+  EvidenceRoute: EvidenceRoute,
+  MethodologyRoute: MethodologyRoute,
+  ReportsRoute: ReportsRoute,
+  RisksRoute: RisksRoute,
+  SettingsRoute: SettingsRoute,
+  AnalysesIdRoute: AnalysesIdRoute,
+  AnalysesNewRoute: AnalysesNewRoute,
+  AnalysesIndexRoute: AnalysesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
