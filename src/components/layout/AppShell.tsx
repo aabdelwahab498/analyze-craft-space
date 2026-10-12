@@ -29,7 +29,6 @@ import {
 import { useTheme } from "@/hooks/use-theme";
 import { useI18n } from "@/i18n";
 import { titleKeyForPath, visibleGroups } from "./nav";
-import { BackendStatus } from "./BackendStatus";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 function isActive(pathname: string, to: string) {
@@ -96,7 +95,6 @@ function TopBar() {
       <Separator orientation="vertical" className="h-5" />
       <h2 className="truncate text-sm font-medium">{t(titleKeyForPath(pathname))}</h2>
       <div className="ms-auto flex items-center gap-1 sm:gap-2">
-        <BackendStatus />
         <LanguageSwitcher />
         <Button variant="ghost" size="icon" onClick={toggle} aria-label={theme === "dark" ? t("common.switchToLight") : t("common.switchToDark")}>
           {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
