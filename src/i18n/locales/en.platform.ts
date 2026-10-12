@@ -178,6 +178,15 @@ export const enPlatform = {
     publishWarn: "Publishing a workflow is a privileged action that must be authorized, validated, and audited by the backend.",
     notConnected: "No workflow engine is connected. The workflow was not saved or published.",
   },
+  adminGate: {
+    title: "Admin access",
+    description: "Enter the admin password to continue.",
+    password: "Password",
+    submit: "Enter",
+    wrong: "Incorrect password",
+    notSet: "Admin password is not configured yet.",
+    lock: "Lock admin",
+  },
   admin: {
     title: "Admin dashboard",
     description: "Operational overview for administrators. Only real data is shown; everything else is labelled as unavailable.",
