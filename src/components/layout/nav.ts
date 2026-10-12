@@ -94,6 +94,7 @@ export const NAV_GROUPS = [
   {
     label: "navGroups.admin",
     roles: ["administrator"],
+    hidden: true,
     items: [
       { to: "/admin", label: "navx.admin", icon: ShieldCheck },
       { to: "/admin/users", label: "navx.adminUsers", icon: Users },
@@ -109,8 +110,9 @@ export const ALL_NAV_ITEMS: readonly NavEntry[] = NAV_GROUPS.flatMap((g): readon
 
 /** Visibility filter. With no signed-in role (no backend auth yet) every group is shown. */
 export function visibleGroups(role: UserRole | null): readonly Group[] {
-  if (!role) return NAV_GROUPS;
-  return NAV_GROUPS.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
+  const shown = NAV_GROUPS.filter((g: Group) => !g.hidden);
+  if (!role) return shown;
+  return shown.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
 }
 
 export function titleKeyForPath(pathname: string): TKey {
