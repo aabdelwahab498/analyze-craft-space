@@ -31,7 +31,13 @@ import type { TKey } from "@/i18n/types";
 import type { UserRole } from "@/types/domain";
 
 type NavItem = { to: string; label: TKey; icon: typeof Activity };
-type NavGroup = { label: TKey; roles: UserRole[] | "all"; items: readonly NavItem[] };
+type NavGroup = {
+  label: TKey;
+  roles: UserRole[] | "all";
+  items: readonly NavItem[];
+  /** Hidden groups never render in the sidebar; their routes stay reachable by direct URL. */
+  hidden?: boolean;
+};
 
 /**
  * Navigation groups. `roles` controls VISIBILITY only — it is not authorization.
@@ -50,6 +56,7 @@ export const NAV_GROUPS = [
       { to: "/evidence", label: "nav.evidence", icon: Library },
       { to: "/reports", label: "nav.reports", icon: FileText },
       { to: "/methodology", label: "nav.methodology", icon: BookOpen },
+      { to: "/settings", label: "navx.platformSettings", icon: Settings },
     ],
   },
   {
@@ -88,11 +95,11 @@ export const NAV_GROUPS = [
   {
     label: "navGroups.admin",
     roles: ["administrator"],
+    hidden: true,
     items: [
       { to: "/admin", label: "navx.admin", icon: ShieldCheck },
       { to: "/admin/users", label: "navx.adminUsers", icon: Users },
       { to: "/admin/audit", label: "navx.adminAudit", icon: ScrollText },
-      { to: "/settings", label: "navx.platformSettings", icon: Settings },
     ],
   },
 ] as const satisfies readonly NavGroup[];
@@ -103,8 +110,9 @@ export const ALL_NAV_ITEMS: readonly NavEntry[] = NAV_GROUPS.flatMap((g): readon
 
 /** Visibility filter. With no signed-in role (no backend auth yet) every group is shown. */
 export function visibleGroups(role: UserRole | null): readonly Group[] {
-  if (!role) return NAV_GROUPS;
-  return NAV_GROUPS.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
+  const shown = NAV_GROUPS.filter((g: Group) => !("hidden" in g && g.hidden));
+  if (!role) return shown;
+  return shown.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
 }
 
 export function titleKeyForPath(pathname: string): TKey {
