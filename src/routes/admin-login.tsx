@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { unlockAdmin } from "@/lib/admin-gate.functions";
 import { useI18n } from "@/i18n";
+import heroArt from "@/assets/hero-artwork.jpg";
 
 export const Route = createFileRoute("/admin-login")({
   head: () => ({
@@ -42,8 +43,12 @@ function AdminLogin() {
   }
 
   return (
-    <div className="mx-auto mt-12 max-w-sm">
-      <Card>
+    <div className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-lg border md:grid-cols-2">
+      <div className="relative hidden min-h-[380px] md:block">
+        <img src={heroArt} alt="" className="absolute inset-0 h-full w-full object-cover object-[25%_center]" />
+        <div className="flag-rule absolute inset-x-0 top-0" aria-hidden />
+      </div>
+      <Card className="rounded-none border-0">
         <CardHeader className="space-y-2">
           <ShieldCheck className="h-6 w-6 text-primary" />
           <CardTitle>{t("adminGate.title")}</CardTitle>

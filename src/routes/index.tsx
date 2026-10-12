@@ -7,6 +7,7 @@ import { ApiErrorState, EmptyState, LoadingState, StatusBadge } from "@/componen
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
 import { useI18n } from "@/i18n";
+import heroArt from "@/assets/hero-artwork.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,17 +42,24 @@ function Overview() {
 
   return (
     <div className="space-y-8">
-      <section className="flex flex-col gap-6 rounded-lg border bg-card bg-topo p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-insight">{t("overview.eyebrow")}</p>
-          <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{t("overview.heading")}</h1>
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">{t("overview.intro")}</p>
+      <section className="relative isolate overflow-hidden rounded-lg border">
+        <img src={heroArt} alt="" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
+        <div className="hero-scrim absolute inset-0 -z-10" aria-hidden />
+        <div className="flag-rule absolute inset-x-0 top-0" aria-hidden />
+        <div className="flex min-h-[320px] flex-col justify-center gap-5 p-6 sm:p-10">
+          <div className="max-w-xl">
+            <p className="text-xs font-medium uppercase tracking-widest text-gold">{t("overview.eyebrow")}</p>
+            <h1 className="mt-3 text-2xl font-semibold text-sidebar-accent-foreground sm:text-4xl">{t("overview.heading")}</h1>
+            <p className="mt-2 text-sm font-medium text-gold">{t("overview.tagline")}</p>
+            <p className="mt-3 text-sm text-sidebar-foreground sm:text-base">{t("overview.intro")}</p>
+          </div>
+          <Button asChild size="lg" className="w-fit">
+            <Link to="/analyses/new">
+              <FilePlus2 /> {t("overview.cta")}
+            </Link>
+          </Button>
+          <p className="text-[11px] text-sidebar-foreground/60">{t("overview.artworkNote")}</p>
         </div>
-        <Button asChild size="lg" className="shrink-0">
-          <Link to="/analyses/new">
-            <FilePlus2 /> {t("overview.cta")}
-          </Link>
-        </Button>
       </section>
 
       <section aria-label={t("overview.statsLabel")}>

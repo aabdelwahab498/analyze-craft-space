@@ -152,6 +152,24 @@
   --pattern-ink: oklch(0.76 0.09 80 / 0.07);
 }
 
+:root { --gold: oklch(0.62 0.1 80); --hero-scrim: oklch(0.14 0.012 140); }
+.dark { --gold: oklch(0.8 0.1 85); --hero-scrim: oklch(0.12 0.012 140); }
+
+@utility text-gold { color: var(--gold); }
+@utility border-gold { border-color: var(--gold); }
+@utility hero-scrim {
+  background: linear-gradient(to right, color-mix(in oklab, var(--hero-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--hero-scrim) 70%, transparent) 45%, transparent 100%);
+  [dir="rtl"] & { background: linear-gradient(to left, color-mix(in oklab, var(--hero-scrim) 92%, transparent) 0%, color-mix(in oklab, var(--hero-scrim) 70%, transparent) 45%, transparent 100%); }
+}
+
+/* Gold selected-state indicator in the sidebar. */
+[data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset 3px 0 0 var(--sidebar-primary);
+}
+[dir="rtl"] [data-sidebar="menu-button"][data-active="true"] {
+  box-shadow: inset -3px 0 0 var(--sidebar-primary);
+}
+
 /* Restrained Egyptian flag rule — thin tri-band highlight only. */
 @utility flag-rule {
   height: 3px;
