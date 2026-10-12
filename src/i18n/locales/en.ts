@@ -87,6 +87,8 @@ export const en = {
     general: "General decision support",
   },
   overview: {
+    artworkNote: "Illustrative AI-generated concept art — not a real photograph or official image.",
+    tagline: "Deeper analysis · Smarter decisions · A safer future",
     eyebrow: "Decision support workspace",
     heading: "Structure decisions you can explain and defend.",
     intro: "Define the problem, organise evidence, compare alternatives against weighted criteria, examine risk, and submit the result for human review. The platform supports analysts — it does not make decisions.",
