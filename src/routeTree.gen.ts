@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AdminLoginRouteImport } from './routes/admin-login'
 import { Route as ComparisonRouteImport } from './routes/comparison'
 import { Route as EvidenceRouteImport } from './routes/evidence'
 import { Route as MethodologyRouteImport } from './routes/methodology'
@@ -43,6 +45,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminLoginRoute = AdminLoginRouteImport.update({
+  id: '/admin-login',
+  path: '/admin-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ComparisonRoute = ComparisonRouteImport.update({
   id: '/comparison',
   path: '/comparison',
@@ -74,19 +86,19 @@ const SettingsRoute = SettingsRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
-  id: '/admin/',
-  path: '/admin/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminAuditRoute = AdminAuditRouteImport.update({
-  id: '/admin/audit',
-  path: '/admin/audit',
-  getParentRoute: () => rootRouteImport,
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
-  id: '/admin/users',
-  path: '/admin/users',
-  getParentRoute: () => rootRouteImport,
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRoute,
 } as any)
 const AgentsIndexRoute = AgentsIndexRouteImport.update({
   id: '/agents/',
@@ -181,6 +193,8 @@ const DevTestsRoute = DevTestsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
   '/comparison': typeof ComparisonRoute
   '/evidence': typeof EvidenceRoute
   '/methodology': typeof MethodologyRoute
@@ -211,6 +225,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin-login': typeof AdminLoginRoute
   '/comparison': typeof ComparisonRoute
   '/evidence': typeof EvidenceRoute
   '/methodology': typeof MethodologyRoute
@@ -242,6 +257,8 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/admin-login': typeof AdminLoginRoute
   '/comparison': typeof ComparisonRoute
   '/evidence': typeof EvidenceRoute
   '/methodology': typeof MethodologyRoute
@@ -274,6 +291,8 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
+    | '/admin-login'
     | '/comparison'
     | '/evidence'
     | '/methodology'
@@ -304,6 +323,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/admin-login'
     | '/comparison'
     | '/evidence'
     | '/methodology'
@@ -334,6 +354,8 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/admin'
+    | '/admin-login'
     | '/comparison'
     | '/evidence'
     | '/methodology'
@@ -365,14 +387,14 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  AdminLoginRoute: typeof AdminLoginRoute
   ComparisonRoute: typeof ComparisonRoute
   EvidenceRoute: typeof EvidenceRoute
   MethodologyRoute: typeof MethodologyRoute
   ReportsRoute: typeof ReportsRoute
   RisksRoute: typeof RisksRoute
   SettingsRoute: typeof SettingsRoute
-  AdminAuditRoute: typeof AdminAuditRoute
-  AdminUsersRoute: typeof AdminUsersRoute
   AgentsActivityRoute: typeof AgentsActivityRoute
   AgentsEvaluationRoute: typeof AgentsEvaluationRoute
   AgentsWorkflowsRoute: typeof AgentsWorkflowsRoute
@@ -387,7 +409,6 @@ export interface RootRouteChildren {
   DevIntegrationsRoute: typeof DevIntegrationsRoute
   DevReleasesRoute: typeof DevReleasesRoute
   DevTestsRoute: typeof DevTestsRoute
-  AdminIndexRoute: typeof AdminIndexRoute
   AgentsIndexRoute: typeof AgentsIndexRoute
   AnalysesIndexRoute: typeof AnalysesIndexRoute
   DefenseIndexRoute: typeof DefenseIndexRoute
@@ -401,6 +422,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin-login': {
+      id: '/admin-login'
+      path: '/admin-login'
+      fullPath: '/admin-login'
+      preLoaderRoute: typeof AdminLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comparison': {
@@ -447,24 +482,24 @@ declare module '@tanstack/react-router' {
     }
     '/admin/': {
       id: '/admin/'
-      path: '/admin'
+      path: '/'
       fullPath: '/admin/'
       preLoaderRoute: typeof AdminIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/admin/audit': {
       id: '/admin/audit'
-      path: '/admin/audit'
+      path: '/audit'
       fullPath: '/admin/audit'
       preLoaderRoute: typeof AdminAuditRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/admin/users': {
       id: '/admin/users'
-      path: '/admin/users'
+      path: '/users'
       fullPath: '/admin/users'
       preLoaderRoute: typeof AdminUsersRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof AdminRoute
     }
     '/agents/': {
       id: '/agents/'
@@ -595,16 +630,30 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AdminRouteChildren {
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminAuditRoute: AdminAuditRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  AdminLoginRoute: AdminLoginRoute,
   ComparisonRoute: ComparisonRoute,
   EvidenceRoute: EvidenceRoute,
   MethodologyRoute: MethodologyRoute,
   ReportsRoute: ReportsRoute,
   RisksRoute: RisksRoute,
   SettingsRoute: SettingsRoute,
-  AdminAuditRoute: AdminAuditRoute,
-  AdminUsersRoute: AdminUsersRoute,
   AgentsActivityRoute: AgentsActivityRoute,
   AgentsEvaluationRoute: AgentsEvaluationRoute,
   AgentsWorkflowsRoute: AgentsWorkflowsRoute,
@@ -619,7 +668,6 @@ const rootRouteChildren: RootRouteChildren = {
   DevIntegrationsRoute: DevIntegrationsRoute,
   DevReleasesRoute: DevReleasesRoute,
   DevTestsRoute: DevTestsRoute,
-  AdminIndexRoute: AdminIndexRoute,
   AgentsIndexRoute: AgentsIndexRoute,
   AnalysesIndexRoute: AnalysesIndexRoute,
   DefenseIndexRoute: DefenseIndexRoute,
