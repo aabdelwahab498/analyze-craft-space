@@ -27,8 +27,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/hooks/use-theme";
-import { NAV_ITEMS, titleForPath } from "./nav";
+import { useI18n } from "@/i18n";
+import { NAV_ITEMS, titleKeyForPath } from "./nav";
 import { BackendStatus } from "./BackendStatus";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 
 function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
@@ -38,30 +40,31 @@ function isActive(pathname: string, to: string) {
 
 function AppSidebar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { t, dir } = useI18n();
   return (
-    <Sidebar collapsible="icon">
+    <Sidebar collapsible="icon" side={dir === "rtl" ? "right" : "left"}>
       <SidebarHeader>
         <Link to="/" className="flex items-center gap-2 px-2 py-2">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
             <Waypoints className="h-4 w-4" aria-hidden />
           </div>
           <div className="leading-tight group-data-[collapsible=icon]:hidden">
-            <p className="font-display text-sm font-semibold text-sidebar-accent-foreground">AI Decision</p>
-            <p className="text-xs text-sidebar-foreground/70">Intelligence Platform</p>
+            <p className="font-display text-sm font-semibold text-sidebar-accent-foreground">{t("common.appName")}</p>
+            <p className="text-xs text-sidebar-foreground/70">{t("common.appSub")}</p>
           </div>
         </Link>
       </SidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>Workspace</SidebarGroupLabel>
+          <SidebarGroupLabel>{t("common.workspace")}</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {NAV_ITEMS.map((item) => (
                 <SidebarMenuItem key={item.to}>
-                  <SidebarMenuButton asChild isActive={isActive(pathname, item.to)} tooltip={item.label}>
+                  <SidebarMenuButton asChild isActive={isActive(pathname, item.to)} tooltip={t(item.label)}>
                     <Link to={item.to}>
                       <item.icon aria-hidden />
-                      <span>{item.label}</span>
+                      <span>{t(item.label)}</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
@@ -71,9 +74,7 @@ function AppSidebar() {
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>
-        <p className="px-2 pb-2 text-[11px] leading-snug text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
-          Decision support only. Human review is required for every recommendation.
-        </p>
+        <p className="px-2 pb-2 text-[11px] leading-snug text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">{t("common.footerNote")}</p>
       </SidebarFooter>
     </Sidebar>
   );
@@ -82,30 +83,32 @@ function AppSidebar() {
 function TopBar() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const { theme, toggle } = useTheme();
+  const { t } = useI18n();
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b bg-background/90 px-4 backdrop-blur">
-      <SidebarTrigger aria-label="Toggle navigation" />
+      <SidebarTrigger aria-label={t("common.toggleNav")} className="rtl:-scale-x-100" />
       <Separator orientation="vertical" className="h-5" />
-      <h2 className="truncate text-sm font-medium">{titleForPath(pathname)}</h2>
-      <div className="ml-auto flex items-center gap-2">
+      <h2 className="truncate text-sm font-medium">{t(titleKeyForPath(pathname))}</h2>
+      <div className="ms-auto flex items-center gap-1 sm:gap-2">
         <BackendStatus />
-        <Button variant="ghost" size="icon" onClick={toggle} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>
+        <LanguageSwitcher />
+        <Button variant="ghost" size="icon" onClick={toggle} aria-label={theme === "dark" ? t("common.switchToLight") : t("common.switchToDark")}>
           {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Profile menu">
+            <Button variant="ghost" size="icon" aria-label={t("common.profileMenu")}>
               <UserCircle2 className="h-5 w-5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel className="font-normal">
-              <p className="text-sm font-medium">Not signed in</p>
-              <p className="text-xs text-muted-foreground">Sign-in will be provided by the backend.</p>
+              <p className="text-sm font-medium">{t("common.notSignedIn")}</p>
+              <p className="text-xs text-muted-foreground">{t("common.signInByBackend")}</p>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
-              <Link to="/settings">Settings</Link>
+              <Link to="/settings">{t("nav.settings")}</Link>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
