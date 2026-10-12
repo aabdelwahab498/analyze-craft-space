@@ -1,7 +1,7 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import logoMark from "@/assets/logo-concept-a.png";
 import { useState } from "react";
-import { ShieldCheck } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,7 +50,13 @@ function AdminLogin() {
       </div>
       <Card className="rounded-none border-0">
         <CardHeader className="space-y-2">
-          <ShieldCheck className="h-6 w-6 text-primary" />
+          <img
+            src={logoMark}
+            alt=""
+            width={1024}
+            height={1024}
+            className="h-14 w-14 object-contain"
+          />
           <CardTitle>{t("adminGate.title")}</CardTitle>
           <p className="text-sm text-muted-foreground">{t("adminGate.description")}</p>
         </CardHeader>

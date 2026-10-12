@@ -1,7 +1,8 @@
 import { PageBanner } from "./PageBanner";
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, UserCircle2, Compass } from "lucide-react";
+import { Moon, Sun, UserCircle2 } from "lucide-react";
+import logoMark from "@/assets/logo-concept-a.png";
 import {
   Sidebar,
   SidebarContent,
@@ -46,9 +47,13 @@ function AppSidebar() {
       <div className="flag-rule" aria-hidden />
       <SidebarHeader>
         <Link to="/" className="flex items-center gap-2 px-2 py-2">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <Compass className="h-4 w-4" aria-hidden />
-          </div>
+          <img
+            src={logoMark}
+            alt=""
+            width={1024}
+            height={1024}
+            className="h-10 w-10 shrink-0 object-contain"
+          />
           <div className="leading-tight group-data-[collapsible=icon]:hidden">
             <p className="font-display text-sm font-semibold text-sidebar-accent-foreground">{t("common.appName")}</p>
             <p className="text-xs text-sidebar-foreground/70">{t("common.appSub")}</p>
