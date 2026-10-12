@@ -7,13 +7,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { analysesApi } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
-import { CATEGORY_LABELS } from "@/types/domain";
+import { useI18n } from "@/i18n";
+import { contentLanguageName } from "@/i18n/config";
 import { cn } from "@/lib/utils";
-import { emptyDraft, STEPS, validateAll, validateStep, weightTotal, type AnalysisDraft } from "./draft";
+import { emptyDraft, STEP_COUNT, validateAll, validateStep, weightTotal, type AnalysisDraft, type Issue } from "./draft";
 import { AlternativesStep, CriteriaStep, EvidenceStep, ProblemStep } from "./steps";
 
 export function NewAnalysisWizard() {
-  const [draft, setDraft] = useState<AnalysisDraft>(emptyDraft);
+  const { t, dict, locale } = useI18n();
+  // Draft lives in component state; switching UI language re-renders without remounting, so inputs are preserved.
+  const [draft, setDraft] = useState<AnalysisDraft>(() => emptyDraft(locale));
   const [step, setStep] = useState(0);
   const [showErrors, setShowErrors] = useState(false);
   const update = (patch: Partial<AnalysisDraft>) => setDraft((d) => ({ ...d, ...patch }));
@@ -21,10 +24,11 @@ export function NewAnalysisWizard() {
   const all = validateAll(draft);
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const msg = (i: Issue) => t(i.key, i.vars);
 
   const submit = useMutation({
     mutationFn: () => {
-      if (!draft.category) throw new Error("Category missing");
+      if (!draft.category) throw new ApiError("validation", "category");
       return analysesApi.create({
         title: draft.title.trim(),
         description: draft.description.trim(),
@@ -33,6 +37,10 @@ export function NewAnalysisWizard() {
         context: draft.context.trim() || undefined,
         constraints: draft.constraints.trim() || undefined,
         timeHorizon: draft.timeHorizon.trim() || undefined,
+        inputLanguage: draft.inputLanguage,
+        documentLanguage: undefined,
+        analysisLanguage: draft.analysisLanguage,
+        reportLanguage: draft.reportLanguage,
         evidence: draft.evidence,
         alternatives: draft.alternatives,
         criteria: draft.criteria,
@@ -64,25 +72,25 @@ export function NewAnalysisWizard() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-      <nav aria-label="Wizard steps">
+      <nav aria-label={t("wizard.stepsLabel")}>
         <ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
-          {STEPS.map((s, i) => {
+          {dict.wizard.steps.map((title, i) => {
             const done = i < step && (i === 4 || all[i]!.errors.length === 0);
             return (
-              <li key={s.key} className="shrink-0">
+              <li key={i} className="shrink-0">
                 <button
                   type="button"
                   onClick={() => goTo(i)}
                   aria-current={i === step ? "step" : undefined}
                   className={cn(
-                    "flex w-full items-center gap-3 rounded-md px-3 py-2 text-left text-sm transition-colors",
+                    "flex w-full items-center gap-3 rounded-md px-3 py-2 text-start text-sm transition-colors",
                     i === step ? "bg-primary/10 font-medium text-primary" : "text-muted-foreground hover:bg-muted",
                   )}
                 >
                   <span className={cn("flex h-6 w-6 shrink-0 items-center justify-center rounded-full border font-mono text-xs", i === step && "border-primary", done && "border-success bg-success text-success-foreground")}>
                     {done ? <Check className="h-3 w-3" /> : i + 1}
                   </span>
-                  {s.title}
+                  {title}
                 </button>
               </li>
             );
@@ -92,16 +100,16 @@ export function NewAnalysisWizard() {
 
       <Card>
         <CardHeader className="border-b">
-          <p className="font-mono text-xs text-muted-foreground">STEP {step + 1} OF 5</p>
-          <CardTitle className="text-lg">{STEPS[step]!.title}</CardTitle>
+          <p className="font-mono text-xs uppercase text-muted-foreground">{t("wizard.stepOf", { n: step + 1, total: STEP_COUNT })}</p>
+          <CardTitle className="text-lg">{dict.wizard.steps[step]}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           {showErrors && issues.errors.length > 0 && (
             <Alert variant="destructive">
               <AlertTriangle />
-              <AlertTitle>Please resolve before continuing</AlertTitle>
+              <AlertTitle>{t("wizard.resolve")}</AlertTitle>
               <AlertDescription>
-                <ul className="list-disc pl-4">{issues.errors.map((e) => <li key={e}>{e}</li>)}</ul>
+                <ul className="list-disc ps-4">{issues.errors.map((e) => <li key={msg(e)}>{msg(e)}</li>)}</ul>
               </AlertDescription>
             </Alert>
           )}
@@ -114,41 +122,37 @@ export function NewAnalysisWizard() {
 
           {step < 4 && issues.warnings.length > 0 && (
             <div className="rounded-md border border-warning/40 bg-warning/10 p-3 text-xs">
-              <p className="mb-1 font-medium">Missing or incomplete information</p>
-              <ul className="list-disc pl-4 text-muted-foreground">{issues.warnings.map((w) => <li key={w}>{w}</li>)}</ul>
+              <p className="mb-1 font-medium">{t("wizard.missingInfo")}</p>
+              <ul className="list-disc ps-4 text-muted-foreground">{issues.warnings.map((w) => <li key={msg(w)}>{msg(w)}</li>)}</ul>
             </div>
           )}
 
           {step === 4 && submitErr && (
             <Alert variant="destructive">
               <AlertTriangle />
-              <AlertTitle>{submitErr.kind === "not_configured" ? "Backend not connected" : "Submission failed"}</AlertTitle>
-              <AlertDescription>
-                {submitErr.kind === "not_configured"
-                  ? "Your inputs are complete, but there is no analysis service to submit them to. Nothing was saved and no analysis was run."
-                  : submitErr.message}
-              </AlertDescription>
+              <AlertTitle>{submitErr.kind === "not_configured" ? t("wizard.notConnectedTitle") : t("wizard.submitFailed")}</AlertTitle>
+              <AlertDescription>{submitErr.kind === "not_configured" ? t("wizard.notConnectedText") : t(`errors.${submitErr.kind}`)}</AlertDescription>
             </Alert>
           )}
           {step === 4 && !isApiConfigured() && !submitErr && (
             <Alert>
               <Info />
-              <AlertTitle>No backend configured</AlertTitle>
-              <AlertDescription>Submission requires the FastAPI analysis service. Your draft is held only in this browser tab.</AlertDescription>
+              <AlertTitle>{t("wizard.noBackendTitle")}</AlertTitle>
+              <AlertDescription>{t("wizard.noBackendText")}</AlertDescription>
             </Alert>
           )}
 
-          <div className="flex items-center justify-between border-t pt-4">
+          <div className="flex items-center justify-between gap-2 border-t pt-4">
             <Button variant="outline" onClick={() => setStep((s) => Math.max(0, s - 1))} disabled={step === 0}>
-              <ChevronLeft /> Back
+              <ChevronLeft className="rtl:rotate-180" /> {t("common.back")}
             </Button>
             {step < 4 ? (
               <Button onClick={next}>
-                Continue <ChevronRight />
+                {t("common.continue")} <ChevronRight className="rtl:rotate-180" />
               </Button>
             ) : (
               <Button onClick={() => submit.mutate()} disabled={!allValid || submit.isPending}>
-                <Send /> {submit.isPending ? "Submitting…" : "Submit for analysis"}
+                <Send className="rtl:-scale-x-100" /> {submit.isPending ? t("wizard.submitting") : t("wizard.submit")}
               </Button>
             )}
           </div>
@@ -159,53 +163,66 @@ export function NewAnalysisWizard() {
 }
 
 function ReviewSummary({ draft, all, onEdit }: { draft: AnalysisDraft; all: ReturnType<typeof validateAll>; onEdit: (s: number) => void }) {
+  const { t, formatNumber } = useI18n();
+  const msgs = (list: Issue[]) => list.map((i) => t(i.key, i.vars)).join(" ");
   const Section = ({ i, title, children }: { i: number; title: string; children: ReactNode }) => (
     <section className="rounded-lg border p-4">
-      <div className="mb-2 flex items-center justify-between">
+      <div className="mb-2 flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold">{title}</h3>
         <Button variant="link" size="sm" className="h-auto p-0" onClick={() => onEdit(i)}>
-          Edit
+          {t("common.edit")}
         </Button>
       </div>
-      {all[i]!.errors.length > 0 && <p className="mb-2 text-xs text-destructive">{all[i]!.errors.join(" ")}</p>}
-      {all[i]!.warnings.length > 0 && <p className="mb-2 text-xs text-warning-foreground dark:text-warning">{all[i]!.warnings.join(" ")}</p>}
+      {all[i]!.errors.length > 0 && <p className="mb-2 text-xs text-destructive">{msgs(all[i]!.errors)}</p>}
+      {all[i]!.warnings.length > 0 && <p className="mb-2 text-xs text-warning-foreground dark:text-warning">{msgs(all[i]!.warnings)}</p>}
       <div className="text-sm text-muted-foreground">{children}</div>
     </section>
   );
   const assumptions = draft.evidence.filter((e) => e.kind === "assumption");
   return (
     <div className="space-y-4">
-      <Section i={0} title="Problem definition">
-        <p className="font-medium text-foreground">{draft.title || "—"}</p>
-        <p className="mt-1">{draft.description || "—"}</p>
+      <Section i={0} title={t("details.sections.problem")}>
+        <p className="font-medium text-foreground" dir="auto">{draft.title || "—"}</p>
+        <p className="mt-1" dir="auto">{draft.description || "—"}</p>
         <dl className="mt-3 grid gap-2 sm:grid-cols-2">
-          <div><dt className="text-xs uppercase">Objective</dt><dd className="text-foreground">{draft.objective || "—"}</dd></div>
-          <div><dt className="text-xs uppercase">Category</dt><dd className="text-foreground">{draft.category ? CATEGORY_LABELS[draft.category] : "—"}</dd></div>
-          <div><dt className="text-xs uppercase">Constraints</dt><dd className="text-foreground">{draft.constraints || "None recorded"}</dd></div>
-          <div><dt className="text-xs uppercase">Time horizon</dt><dd className="text-foreground">{draft.timeHorizon || "Not specified"}</dd></div>
+          <div><dt className="text-xs uppercase">{t("wizard.review.objective")}</dt><dd className="text-foreground" dir="auto">{draft.objective || "—"}</dd></div>
+          <div><dt className="text-xs uppercase">{t("wizard.review.category")}</dt><dd className="text-foreground">{draft.category ? t(`categories.${draft.category}`) : "—"}</dd></div>
+          <div><dt className="text-xs uppercase">{t("wizard.review.constraints")}</dt><dd className="text-foreground" dir="auto">{draft.constraints || t("common.noneRecorded")}</dd></div>
+          <div><dt className="text-xs uppercase">{t("wizard.review.horizon")}</dt><dd className="text-foreground" dir="auto">{draft.timeHorizon || t("common.notSpecified")}</dd></div>
+          <div className="sm:col-span-2">
+            <dt className="text-xs uppercase">{t("wizard.review.languages")}</dt>
+            <dd className="text-foreground">
+              {t("wizard.lang.input")}: {contentLanguageName(draft.inputLanguage)} · {t("wizard.lang.analysis")}: {contentLanguageName(draft.analysisLanguage)} · {t("wizard.lang.report")}: {contentLanguageName(draft.reportLanguage)}
+            </dd>
+          </div>
         </dl>
       </Section>
-      <Section i={1} title={`Evidence (${draft.evidence.length})`}>
-        {draft.evidence.length === 0 ? "No evidence added." : (
+      <Section i={1} title={t("wizard.review.evidence", { count: formatNumber(draft.evidence.length) })}>
+        {draft.evidence.length === 0 ? (
+          t("wizard.review.noEvidence")
+        ) : (
           <ul className="space-y-1">
             {draft.evidence.map((e) => (
               <li key={e.id}>
-                <span className="text-foreground">{e.title || "Untitled"}</span> — {e.source || "no source"}{" "}
-                <span className={cn("ml-1 rounded px-1.5 py-0.5 text-xs", e.kind === "fact" ? "bg-success/15 text-success" : "bg-warning/15 text-warning-foreground dark:text-warning")}>{e.kind}</span>
+                <bdi className="text-foreground">{e.title || t("common.untitled")}</bdi> — <bdi>{e.source || t("common.noSource")}</bdi>{" "}
+                <span className="font-mono text-[10px]">[{e.sourceLanguage ?? "?"}]</span>{" "}
+                <span className={cn("ms-1 rounded px-1.5 py-0.5 text-xs", e.kind === "fact" ? "bg-success/15 text-success" : "bg-warning/15 text-warning-foreground dark:text-warning")}>{t(`wizard.evidence.${e.kind}`)}</span>{" "}
+                <span className="text-xs">· {t(`translation.${e.translationStatus}`)}</span>
               </li>
             ))}
           </ul>
         )}
-        {assumptions.length > 0 && <p className="mt-2 text-xs">Unresolved assumptions: {assumptions.length}</p>}
+        {assumptions.length > 0 && <p className="mt-2 text-xs">{t("wizard.review.unresolved", { count: formatNumber(assumptions.length) })}</p>}
       </Section>
-      <Section i={2} title={`Alternatives (${draft.alternatives.length})`}>
-        {draft.alternatives.map((a) => a.name || "Unnamed").join(", ") || "None"}
+      <Section i={2} title={t("wizard.review.alternatives", { count: formatNumber(draft.alternatives.length) })}>
+        {draft.alternatives.length ? draft.alternatives.map((a) => <bdi key={a.id} className="me-2 inline-block">{a.name || t("common.unnamed")}</bdi>) : t("common.none")}
       </Section>
-      <Section i={3} title={`Criteria (${draft.criteria.length}) — total weight ${weightTotal(draft.criteria)}%`}>
+      <Section i={3} title={t("wizard.review.criteria", { count: formatNumber(draft.criteria.length), total: formatNumber(weightTotal(draft.criteria)) })}>
         <ul className="space-y-1">
           {draft.criteria.map((c) => (
             <li key={c.id}>
-              <span className="text-foreground">{c.name || "Unnamed"}</span> · {c.type} · {Number.isFinite(c.weight) ? c.weight : "?"}%{c.unit ? ` · ${c.unit}` : ""}
+              <bdi className="text-foreground">{c.name || t("common.unnamed")}</bdi> · {t(c.type === "benefit" ? "wizard.criteria.benefitShort" : "wizard.criteria.costShort")} · <span dir="ltr">{Number.isFinite(c.weight) ? formatNumber(c.weight) : "?"}%</span>
+              {c.unit ? <> · <bdi>{c.unit}</bdi></> : null}
             </li>
           ))}
         </ul>

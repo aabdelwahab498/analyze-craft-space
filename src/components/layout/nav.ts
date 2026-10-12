@@ -9,21 +9,21 @@ import {
   Settings,
   ShieldAlert,
 } from "lucide-react";
+import type { TKey } from "@/i18n/types";
 
 export const NAV_ITEMS = [
-  { to: "/", label: "Overview", icon: LayoutDashboard },
-  { to: "/analyses/new", label: "New Analysis", icon: FilePlus2 },
-  { to: "/analyses", label: "My Analyses", icon: ClipboardList },
-  { to: "/comparison", label: "Alternatives Comparison", icon: GitCompareArrows },
-  { to: "/risks", label: "Risk Assessment", icon: ShieldAlert },
-  { to: "/evidence", label: "Evidence Library", icon: Library },
-  { to: "/reports", label: "Reports", icon: FileText },
-  { to: "/methodology", label: "Research Methodology", icon: BookOpen },
-  { to: "/settings", label: "Settings", icon: Settings },
-] as const;
+  { to: "/", label: "nav.overview", icon: LayoutDashboard },
+  { to: "/analyses/new", label: "nav.newAnalysis", icon: FilePlus2 },
+  { to: "/analyses", label: "nav.myAnalyses", icon: ClipboardList },
+  { to: "/comparison", label: "nav.comparison", icon: GitCompareArrows },
+  { to: "/risks", label: "nav.risks", icon: ShieldAlert },
+  { to: "/evidence", label: "nav.evidence", icon: Library },
+  { to: "/reports", label: "nav.reports", icon: FileText },
+  { to: "/methodology", label: "nav.methodology", icon: BookOpen },
+  { to: "/settings", label: "nav.settings", icon: Settings },
+] as const satisfies readonly { to: string; label: TKey; icon: unknown }[];
 
-export function titleForPath(pathname: string): string {
-  if (/^\/analyses\/(?!new$)[^/]+$/.test(pathname)) return "Analysis Details";
-  const exact = NAV_ITEMS.find((i) => i.to === pathname);
-  return exact?.label ?? "AI Decision Intelligence";
+export function titleKeyForPath(pathname: string): TKey {
+  if (/^\/analyses\/(?!new$)[^/]+$/.test(pathname)) return "nav.analysisDetails";
+  return NAV_ITEMS.find((i) => i.to === pathname)?.label ?? "nav.overview";
 }

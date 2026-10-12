@@ -6,8 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { ApiErrorState, EmptyState, LoadingState, StatusBadge } from "@/components/common/ui-states";
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
-import { METHODOLOGY_STEPS } from "@/lib/methodology";
-import { CATEGORY_LABELS } from "@/types/domain";
+import { useI18n } from "@/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,54 +32,48 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 function Overview() {
+  const { t, dict, formatNumber } = useI18n();
   const q = useQuery(analysesQueries.list());
   const configured = isApiConfigured();
   const items = q.data?.items ?? [];
   const has = q.isSuccess;
-  const count = (fn: (s: string) => boolean) => (has ? String(items.filter((a) => fn(a.status)).length) : "—");
+  const count = (fn: (s: string) => boolean) => (has ? formatNumber(items.filter((a) => fn(a.status)).length) : "—");
 
   return (
     <div className="space-y-8">
       <section className="flex flex-col gap-6 rounded-xl border bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-widest text-insight">Decision support workspace</p>
-          <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">Structure decisions you can explain and defend.</h1>
-          <p className="mt-3 text-sm text-muted-foreground sm:text-base">
-            Define the problem, organise evidence, compare alternatives against weighted criteria, examine risk, and submit
-            the result for human review. The platform supports analysts — it does not make decisions.
-          </p>
+          <p className="text-xs font-medium uppercase tracking-widest text-insight">{t("overview.eyebrow")}</p>
+          <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{t("overview.heading")}</h1>
+          <p className="mt-3 text-sm text-muted-foreground sm:text-base">{t("overview.intro")}</p>
         </div>
         <Button asChild size="lg" className="shrink-0">
           <Link to="/analyses/new">
-            <FilePlus2 /> Create new analysis
+            <FilePlus2 /> {t("overview.cta")}
           </Link>
         </Button>
       </section>
 
-      <section aria-label="Summary statistics">
+      <section aria-label={t("overview.statsLabel")}>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Stat label="Total analyses" value={has ? String(q.data.total) : "—"} />
-          <Stat label="Drafts" value={count((s) => s === "draft")} />
-          <Stat label="Processing" value={count((s) => s === "submitted" || s === "processing")} />
-          <Stat label="Awaiting review" value={count((s) => s === "awaiting_review")} />
+          <Stat label={t("overview.total")} value={has ? formatNumber(q.data.total) : "—"} />
+          <Stat label={t("overview.drafts")} value={count((s) => s === "draft")} />
+          <Stat label={t("overview.processing")} value={count((s) => s === "submitted" || s === "processing")} />
+          <Stat label={t("overview.awaiting")} value={count((s) => s === "awaiting_review")} />
         </div>
-        {!has && (
-          <p className="mt-2 text-xs text-muted-foreground">
-            Statistics show “—” because {configured ? "data could not be loaded" : "no backend is connected"}. Nothing is estimated.
-          </p>
-        )}
+        {!has && <p className="mt-2 text-xs text-muted-foreground">{configured ? t("overview.statsFailed") : t("overview.statsNoBackend")}</p>}
       </section>
 
       <div className="grid gap-6 lg:grid-cols-5">
         <Card className="lg:col-span-3">
-          <CardHeader className="flex-row items-center justify-between space-y-0">
+          <CardHeader className="flex-row items-center justify-between gap-2 space-y-0">
             <div>
-              <CardTitle className="text-base">Recent analyses</CardTitle>
-              <CardDescription>Latest records from the analysis service.</CardDescription>
+              <CardTitle className="text-base">{t("overview.recent")}</CardTitle>
+              <CardDescription>{t("overview.recentDesc")}</CardDescription>
             </div>
             <Button asChild variant="ghost" size="sm">
               <Link to="/analyses">
-                View all <ArrowRight />
+                {t("common.viewAll")} <ArrowRight className="rtl:rotate-180" />
               </Link>
             </Button>
           </CardHeader>
@@ -90,15 +83,15 @@ function Overview() {
             ) : q.isPending ? (
               <LoadingState />
             ) : items.length === 0 ? (
-              <EmptyState icon={ClipboardList} title="No analyses yet" description="Create your first analysis to see it here." />
+              <EmptyState icon={ClipboardList} title={t("overview.noAnalyses")} description={t("overview.noAnalysesText")} />
             ) : (
               <ul className="divide-y">
                 {items.slice(0, 5).map((a) => (
                   <li key={a.id}>
                     <Link to="/analyses/$id" params={{ id: a.id }} className="flex items-center justify-between gap-4 py-3 hover:text-primary">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium">{a.title}</p>
-                        <p className="truncate text-xs text-muted-foreground">{CATEGORY_LABELS[a.category]}</p>
+                        <p className="truncate text-sm font-medium" dir="auto">{a.title}</p>
+                        <p className="truncate text-xs text-muted-foreground">{t(`categories.${a.category}`)}</p>
                       </div>
                       <StatusBadge status={a.status} />
                     </Link>
@@ -111,14 +104,14 @@ function Overview() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">Methodology at a glance</CardTitle>
-            <CardDescription>Eight stages from problem to documented decision.</CardDescription>
+            <CardTitle className="text-base">{t("overview.methodTitle")}</CardTitle>
+            <CardDescription>{t("overview.methodDesc")}</CardDescription>
           </CardHeader>
           <CardContent>
             <ol className="space-y-3">
-              {METHODOLOGY_STEPS.map((s) => (
-                <li key={s.n} className="flex gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs text-primary">{s.n}</span>
+              {dict.methodology.steps.map((s, i) => (
+                <li key={i} className="flex gap-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/10 font-mono text-xs text-primary">{i + 1}</span>
                   <div>
                     <p className="text-sm font-medium">{s.title}</p>
                     <p className="text-xs text-muted-foreground">{s.text}</p>
@@ -127,7 +120,7 @@ function Overview() {
               ))}
             </ol>
             <Button asChild variant="link" className="mt-2 px-0">
-              <Link to="/methodology">Read the full methodology</Link>
+              <Link to="/methodology">{t("overview.readMore")}</Link>
             </Button>
           </CardContent>
         </Card>
@@ -135,12 +128,10 @@ function Overview() {
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-base">Recent activity</CardTitle>
+          <CardTitle className="text-base">{t("overview.activity")}</CardTitle>
         </CardHeader>
         <CardContent>
-          <p className="text-sm text-muted-foreground">
-            Activity records will appear here once the backend provides an audit trail. No activity is simulated.
-          </p>
+          <p className="text-sm text-muted-foreground">{t("overview.activityText")}</p>
         </CardContent>
       </Card>
     </div>
