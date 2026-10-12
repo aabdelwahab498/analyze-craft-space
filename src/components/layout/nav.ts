@@ -110,7 +110,7 @@ export const ALL_NAV_ITEMS: readonly NavEntry[] = NAV_GROUPS.flatMap((g): readon
 
 /** Visibility filter. With no signed-in role (no backend auth yet) every group is shown. */
 export function visibleGroups(role: UserRole | null): readonly Group[] {
-  const shown = NAV_GROUPS.filter((g: Group) => !g.hidden);
+  const shown = NAV_GROUPS.filter((g: Group) => !("hidden" in g && g.hidden));
   if (!role) return shown;
   return shown.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
 }
