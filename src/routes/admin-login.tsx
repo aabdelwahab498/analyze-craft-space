@@ -45,7 +45,7 @@ function AdminLogin() {
   return (
     <div className="mx-auto mt-8 grid max-w-4xl overflow-hidden rounded-lg border md:grid-cols-2">
       <div className="relative hidden min-h-[380px] md:block">
-        <img src={heroArt} alt="" className="absolute inset-0 h-full w-full object-cover object-[25%_center]" />
+        <img src={heroArt.url} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="flag-rule absolute inset-x-0 top-0" aria-hidden />
       </div>
       <Card className="rounded-none border-0">

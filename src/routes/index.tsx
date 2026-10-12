@@ -43,7 +43,7 @@ function Overview() {
   return (
     <div className="space-y-8">
       <section className="relative isolate overflow-hidden rounded-lg border">
-        <img src={heroArt} alt="" width={1920} height={1088} className="absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]" />
+        <img src={heroArt.url} alt="" width={1668} height={936} className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
         <div className="hero-scrim absolute inset-0 -z-10" aria-hidden />
         <div className="flag-rule absolute inset-x-0 top-0" aria-hidden />
         <div className="flex min-h-[320px] flex-col justify-center gap-5 p-6 sm:p-10">
