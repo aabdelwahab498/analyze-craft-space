@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { unlockAdmin } from "@/lib/admin-gate.functions";
 import { useI18n } from "@/i18n";
-import heroArt from "@/assets/hero-artwork.jpg";
+import heroArt from "@/assets/hero-platform.png.asset.json";
 
 export const Route = createFileRoute("/admin-login")({
   head: () => ({
