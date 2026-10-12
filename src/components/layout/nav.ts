@@ -97,12 +97,14 @@ export const NAV_GROUPS = [
   },
 ] as const satisfies readonly NavGroup[];
 
-export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
+type Group = (typeof NAV_GROUPS)[number];
+export type NavEntry = Group["items"][number];
+export const ALL_NAV_ITEMS: readonly NavEntry[] = NAV_GROUPS.flatMap((g): readonly NavEntry[] => g.items);
 
 /** Visibility filter. With no signed-in role (no backend auth yet) every group is shown. */
-export function visibleGroups(role: UserRole | null) {
+export function visibleGroups(role: UserRole | null): readonly Group[] {
   if (!role) return NAV_GROUPS;
-  return NAV_GROUPS.filter((g) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
+  return NAV_GROUPS.filter((g: Group) => g.roles === "all" || (g.roles as readonly UserRole[]).includes(role));
 }
 
 export function titleKeyForPath(pathname: string): TKey {
