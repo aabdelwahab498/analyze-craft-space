@@ -7,7 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ApiErrorState, EmptyState, LoadingState, PageHeader, StatusBadge } from "@/components/common/ui-states";
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
-import { CATEGORY_LABELS } from "@/types/domain";
+import { useI18n } from "@/i18n";
 
 export const Route = createFileRoute("/analyses/")({
   head: () => ({
@@ -22,15 +22,16 @@ export const Route = createFileRoute("/analyses/")({
 });
 
 function MyAnalyses() {
+  const { t, formatDate } = useI18n();
   const q = useQuery(analysesQueries.list());
   return (
     <div className="space-y-6">
       <PageHeader
-        title="My analyses"
-        description="Records loaded from the analysis service."
+        title={t("analyses.title")}
+        description={t("analyses.description")}
         actions={
           <Button asChild>
-            <Link to="/analyses/new"><FilePlus2 /> New analysis</Link>
+            <Link to="/analyses/new"><FilePlus2 /> {t("analyses.newBtn")}</Link>
           </Button>
         }
       />
@@ -39,26 +40,26 @@ function MyAnalyses() {
       ) : q.isPending ? (
         <LoadingState />
       ) : q.data.items.length === 0 ? (
-        <EmptyState icon={ClipboardList} title="No analyses yet" description="Analyses you create will be listed here." />
+        <EmptyState icon={ClipboardList} title={t("overview.noAnalyses")} description={t("analyses.noAnalysesText")} />
       ) : (
         <Card className="overflow-x-auto">
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Title</TableHead>
-                <TableHead>Category</TableHead>
-                <TableHead>Author</TableHead>
-                <TableHead>Updated</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead className="text-start">{t("analyses.colTitle")}</TableHead>
+                <TableHead className="text-start">{t("analyses.colCategory")}</TableHead>
+                <TableHead className="text-start">{t("analyses.colAuthor")}</TableHead>
+                <TableHead className="text-start">{t("analyses.colUpdated")}</TableHead>
+                <TableHead className="text-start">{t("analyses.colStatus")}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {q.data.items.map((a) => (
                 <TableRow key={a.id}>
-                  <TableCell><Link to="/analyses/$id" params={{ id: a.id }} className="font-medium hover:text-primary">{a.title}</Link></TableCell>
-                  <TableCell className="text-muted-foreground">{CATEGORY_LABELS[a.category]}</TableCell>
-                  <TableCell className="text-muted-foreground">{a.author ?? "—"}</TableCell>
-                  <TableCell className="text-muted-foreground">{new Date(a.updatedAt).toLocaleDateString()}</TableCell>
+                  <TableCell><Link to="/analyses/$id" params={{ id: a.id }} className="font-medium hover:text-primary" dir="auto">{a.title}</Link></TableCell>
+                  <TableCell className="text-muted-foreground">{t(`categories.${a.category}`)}</TableCell>
+                  <TableCell className="text-muted-foreground"><bdi>{a.author ?? "—"}</bdi></TableCell>
+                  <TableCell className="text-muted-foreground">{formatDate(a.updatedAt)}</TableCell>
                   <TableCell><StatusBadge status={a.status} /></TableCell>
                 </TableRow>
               ))}
