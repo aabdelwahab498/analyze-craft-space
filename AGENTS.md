@@ -16,3 +16,5 @@
 - App shell (sidebar + top bar) wraps `<Outlet />` in `__root.tsx`; nav items are defined once in `src/components/layout/nav.ts`.
 - UI strings live only in `src/i18n/locales/*.ts` (en is the typed source shape; others must satisfy `Dictionary`); components use `useI18n().t(key)` — adding a language means adding a dictionary + `UI_LOCALES` entry, no component edits.
 - Interface locale (UI_LOCALES) is separate from content languages (CONTENT_LANGUAGES, all "untested" until backend-verified); RTL is driven by `<html dir>` plus logical utilities (ms/ps/text-start) and `rtl:` flips on directional icons.
+- Sidebar groups live in `NAV_GROUPS` (src/components/layout/nav.ts); `roles` controls visibility only — never treat it as authorization.
+- Documented implementation status (architecture layers, inventory, releases) lives in `src/lib/dev-status.ts`; the proposed endpoint list lives in `API_CONTRACT` (src/lib/api/platform.ts) — Development pages read only from these so they never overstate status.
