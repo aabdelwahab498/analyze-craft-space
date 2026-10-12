@@ -1,7 +1,7 @@
 import { PageBanner } from "./PageBanner";
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, UserCircle2 } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import logoMark from "@/assets/logo-concept-a.png";
 import {
   Sidebar,
