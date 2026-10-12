@@ -16,7 +16,7 @@ export type ApiErrorKind =
 
 export class ApiError extends Error {
   kind: ApiErrorKind;
-  status?: number;
+  status?: number | undefined;
   details?: unknown;
   constructor(kind: ApiErrorKind, message: string, status?: number, details?: unknown) {
     super(message);
@@ -28,7 +28,7 @@ export class ApiError extends Error {
 }
 
 export function getApiBaseUrl(): string | null {
-  const raw = import.meta.env.VITE_API_BASE_URL as string | undefined;
+  const raw = import.meta.env["VITE_API_BASE_URL"] as string | undefined;
   if (!raw || !raw.trim()) return null;
   return raw.replace(/\/+$/, "");
 }
@@ -57,9 +57,9 @@ export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Pr
     res = await fetch(`${base}${path}`, {
       method: opts.method ?? "GET",
       headers: { Accept: "application/json", ...(opts.body ? { "Content-Type": "application/json" } : {}) },
-      body: opts.body ? JSON.stringify(opts.body) : undefined,
+      body: opts.body ? JSON.stringify(opts.body) : null,
       credentials: "include",
-      signal: opts.signal,
+      signal: opts.signal ?? null,
     });
   } catch {
     throw new ApiError("network", "The backend could not be reached. Check the connection and try again.");
