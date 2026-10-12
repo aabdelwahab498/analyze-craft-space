@@ -1,7 +1,7 @@
 import { PageBanner } from "./PageBanner";
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, UserCircle2 } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import logoMark from "@/assets/logo-concept-a.png";
 import {
   Sidebar,
@@ -107,8 +107,14 @@ function TopBar() {
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label={t("common.profileMenu")}>
-              <UserCircle2 className="h-5 w-5" />
+            <Button variant="ghost" size="icon" aria-label={t("common.profileMenu")} className="rounded-full">
+              <img
+                src="/apple-touch-icon.png"
+                alt=""
+                width={24}
+                height={24}
+                className="h-6 w-6 rounded-full object-cover ring-1 ring-border"
+              />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-56">
