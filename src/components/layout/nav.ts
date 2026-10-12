@@ -56,6 +56,7 @@ export const NAV_GROUPS = [
       { to: "/evidence", label: "nav.evidence", icon: Library },
       { to: "/reports", label: "nav.reports", icon: FileText },
       { to: "/methodology", label: "nav.methodology", icon: BookOpen },
+      { to: "/settings", label: "navx.platformSettings", icon: Settings },
     ],
   },
   {
@@ -99,7 +100,6 @@ export const NAV_GROUPS = [
       { to: "/admin", label: "navx.admin", icon: ShieldCheck },
       { to: "/admin/users", label: "navx.adminUsers", icon: Users },
       { to: "/admin/audit", label: "navx.adminAudit", icon: ScrollText },
-      { to: "/settings", label: "navx.platformSettings", icon: Settings },
     ],
   },
 ] as const satisfies readonly NavGroup[];
