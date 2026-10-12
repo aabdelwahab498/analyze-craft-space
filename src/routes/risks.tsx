@@ -11,14 +11,5 @@ export const Route = createFileRoute("/risks")({
       { property: "og:description", content: "Risk register with likelihood, impact, evidence, mitigation, and review dates." },
     ],
   }),
-  component: () => (
-    <BackendRequiredPage
-      title="Risk assessment"
-      description="Each risk is labelled as a qualitative judgement or a statistically calculated estimate. No probabilities are invented."
-      icon={ShieldAlert}
-      emptyTitle="Risk register is empty"
-      emptyText="Risks will be listed once recorded against an analysis."
-      columns={["Description", "Likelihood", "Impact", "Risk level", "Qualitative / statistical", "Supporting evidence", "Mitigation", "Owner / reviewer", "Status", "Review date"]}
-    />
-  ),
+  component: () => <BackendRequiredPage ns="risks" icon={ShieldAlert} />,
 });

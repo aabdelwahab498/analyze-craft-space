@@ -152,6 +152,15 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  :root:lang(ar) body,
+  :root:lang(ar) h1,
+  :root:lang(ar) h2,
+  :root:lang(ar) h3,
+  :root:lang(ar) h4,
+  [lang="ar"] {
+    font-family: "Cairo", var(--font-sans);
+    letter-spacing: 0;
+  }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.01em;
