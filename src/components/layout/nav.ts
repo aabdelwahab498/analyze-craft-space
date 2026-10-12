@@ -31,7 +31,13 @@ import type { TKey } from "@/i18n/types";
 import type { UserRole } from "@/types/domain";
 
 type NavItem = { to: string; label: TKey; icon: typeof Activity };
-type NavGroup = { label: TKey; roles: UserRole[] | "all"; items: readonly NavItem[] };
+type NavGroup = {
+  label: TKey;
+  roles: UserRole[] | "all";
+  items: readonly NavItem[];
+  /** Hidden groups never render in the sidebar; their routes stay reachable by direct URL. */
+  hidden?: boolean;
+};
 
 /**
  * Navigation groups. `roles` controls VISIBILITY only — it is not authorization.
