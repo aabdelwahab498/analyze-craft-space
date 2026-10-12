@@ -73,6 +73,7 @@ export const NAV_GROUPS = [
   {
     label: "navGroups.ai",
     roles: ["administrator"],
+    hidden: true,
     items: [
       { to: "/agents", label: "navx.agents", icon: Bot },
       { to: "/agents/workflows", label: "navx.workflows", icon: Workflow },
@@ -83,6 +84,7 @@ export const NAV_GROUPS = [
   {
     label: "navGroups.dev",
     roles: ["administrator"],
+    hidden: true,
     items: [
       { to: "/dev", label: "navx.devOverview", icon: Code2 },
       { to: "/dev/architecture", label: "navx.architecture", icon: Layers },
