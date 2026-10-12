@@ -40,13 +40,13 @@ export interface Evidence {
   title: string;
   source: string;
   sourceType: "report" | "dataset" | "publication" | "observation" | "expert_input" | "other";
-  date?: ISODate;
-  url?: string;
-  notes?: string;
+  date?: ISODate | undefined;
+  url?: string | undefined;
+  notes?: string | undefined;
   /** "fact" = verifiable statement, "assumption" = unverified belief */
   kind: "fact" | "assumption";
   verificationStatus: "verified" | "unverified" | "disputed";
-  analysisId?: string;
+  analysisId?: string | undefined;
 }
 
 export interface Alternative {
@@ -59,12 +59,12 @@ export interface Alternative {
 export interface EvaluationCriterion {
   id: string;
   name: string;
-  description?: string;
+  description?: string | undefined;
   type: "benefit" | "cost";
   /** Relative weight in percent (0–100). All weights should sum to 100. */
   weight: number;
-  unit?: string;
-  minThreshold?: number;
+  unit?: string | undefined;
+  minThreshold?: number | undefined;
 }
 
 export interface EvaluationResult {
@@ -84,10 +84,10 @@ export interface RiskItem {
   level: "low" | "medium" | "high" | "critical";
   assessmentType: "qualitative" | "statistical";
   evidenceIds: string[];
-  mitigation?: string;
-  owner?: string;
+  mitigation?: string | undefined;
+  owner?: string | undefined;
   status: "open" | "mitigating" | "closed";
-  reviewDate?: ISODate;
+  reviewDate?: ISODate | undefined;
 }
 
 export interface SensitivityScenario {
@@ -104,7 +104,7 @@ export interface Recommendation {
   rationale: string;
   /** Explanations from an AI model must be marked as such. */
   generatedBy: "calculation" | "ai_explanation" | "analyst";
-  confidenceNote?: string;
+  confidenceNote?: string | undefined;
 }
 
 export interface HumanReview {
@@ -119,7 +119,7 @@ export interface AuditEvent {
   actor: string;
   action: string;
   timestamp: ISODate;
-  details?: string;
+  details?: string | undefined;
 }
 
 export interface Analysis {
@@ -128,22 +128,22 @@ export interface Analysis {
   description: string;
   objective: string;
   category: DomainCategory;
-  context?: string;
-  constraints?: string;
-  timeHorizon?: string;
+  context?: string | undefined;
+  constraints?: string | undefined;
+  timeHorizon?: string | undefined;
   status: AnalysisStatus;
-  author?: string;
+  author?: string | undefined;
   createdAt: ISODate;
   updatedAt: ISODate;
   evidence: Evidence[];
   alternatives: Alternative[];
   criteria: EvaluationCriterion[];
-  results?: EvaluationResult[];
-  risks?: RiskItem[];
-  sensitivity?: SensitivityScenario[];
-  recommendation?: Recommendation;
-  review?: HumanReview;
-  audit?: AuditEvent[];
+  results?: EvaluationResult[] | undefined;
+  risks?: RiskItem[] | undefined;
+  sensitivity?: SensitivityScenario[] | undefined;
+  recommendation?: Recommendation | undefined;
+  review?: HumanReview | undefined;
+  audit?: AuditEvent[] | undefined;
 }
 
 export interface Report {

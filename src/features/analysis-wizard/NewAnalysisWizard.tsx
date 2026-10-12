@@ -67,7 +67,7 @@ export function NewAnalysisWizard() {
       <nav aria-label="Wizard steps">
         <ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible">
           {STEPS.map((s, i) => {
-            const done = i < step && (i === 4 || all[i].errors.length === 0);
+            const done = i < step && (i === 4 || all[i]!.errors.length === 0);
             return (
               <li key={s.key} className="shrink-0">
                 <button
@@ -93,7 +93,7 @@ export function NewAnalysisWizard() {
       <Card>
         <CardHeader className="border-b">
           <p className="font-mono text-xs text-muted-foreground">STEP {step + 1} OF 5</p>
-          <CardTitle className="text-lg">{STEPS[step].title}</CardTitle>
+          <CardTitle className="text-lg">{STEPS[step]!.title}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
           {showErrors && issues.errors.length > 0 && (
@@ -167,8 +167,8 @@ function ReviewSummary({ draft, all, onEdit }: { draft: AnalysisDraft; all: Retu
           Edit
         </Button>
       </div>
-      {all[i].errors.length > 0 && <p className="mb-2 text-xs text-destructive">{all[i].errors.join(" ")}</p>}
-      {all[i].warnings.length > 0 && <p className="mb-2 text-xs text-warning-foreground dark:text-warning">{all[i].warnings.join(" ")}</p>}
+      {all[i]!.errors.length > 0 && <p className="mb-2 text-xs text-destructive">{all[i]!.errors.join(" ")}</p>}
+      {all[i]!.warnings.length > 0 && <p className="mb-2 text-xs text-warning-foreground dark:text-warning">{all[i]!.warnings.join(" ")}</p>}
       <div className="text-sm text-muted-foreground">{children}</div>
     </section>
   );
