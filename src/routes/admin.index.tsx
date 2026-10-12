@@ -7,6 +7,7 @@ import { IntegrationBadge } from "@/components/common/ImplBadge";
 import { useIntegrations } from "@/features/dev/useIntegrations";
 import { pageHead } from "@/lib/seo";
 import { useI18n } from "@/i18n";
+import { NAV_GROUPS } from "@/components/layout/nav";
 
 export const Route = createFileRoute("/admin/")({
   head: () => pageHead("Admin Dashboard", "Administrator overview of users, agents, workflows, evaluations, integrations, and audit events."),
@@ -48,6 +49,18 @@ function Admin() {
           </Card>
         ))}
       </div>
+      {NAV_GROUPS.filter((g) => g.label === "navGroups.ai" || g.label === "navGroups.dev").map((g) => (
+        <Card key={g.label}>
+          <CardHeader className="pb-2"><CardTitle className="text-sm">{t(g.label)}</CardTitle></CardHeader>
+          <CardContent className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {g.items.map((i) => (
+              <Button key={i.to} asChild variant="outline" className="justify-start">
+                <Link to={i.to}><i.icon className="h-4 w-4" /> {t(i.label)}</Link>
+              </Button>
+            ))}
+          </CardContent>
+        </Card>
+      ))}
       <Card className="border-warning/40">
         <CardHeader className="flex-row items-center gap-2 space-y-0"><ShieldAlert className="h-4 w-4 text-warning" /><CardTitle className="text-sm">{t("admin.securityTitle")}</CardTitle></CardHeader>
         <CardContent>
