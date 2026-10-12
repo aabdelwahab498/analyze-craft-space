@@ -1,7 +1,6 @@
 import {
   Activity,
   BookOpen,
-  Boxes,
   ClipboardCheck,
   ClipboardList,
   Code2,
@@ -99,7 +98,6 @@ export const NAV_GROUPS = [
 ] as const satisfies readonly NavGroup[];
 
 export const ALL_NAV_ITEMS = NAV_GROUPS.flatMap((g) => g.items);
-export { Boxes };
 
 /** Visibility filter. With no signed-in role (no backend auth yet) every group is shown. */
 export function visibleGroups(role: UserRole | null) {
