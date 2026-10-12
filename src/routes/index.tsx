@@ -41,7 +41,7 @@ function Overview() {
 
   return (
     <div className="space-y-8">
-      <section className="flex flex-col gap-6 rounded-xl border bg-card p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-col gap-6 rounded-lg border bg-card bg-topo p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-widest text-insight">{t("overview.eyebrow")}</p>
           <h1 className="mt-2 text-2xl font-semibold sm:text-3xl">{t("overview.heading")}</h1>
