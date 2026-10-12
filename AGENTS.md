@@ -14,3 +14,5 @@
 - Failed or unconfigured API calls surface `ApiError` states; never fall back to mock data — the platform must not fabricate analytical results.
 - Domain types live in `src/types/domain.ts`; pure validation/business logic lives outside components (e.g. `src/features/*/draft.ts`) so it can be tested.
 - App shell (sidebar + top bar) wraps `<Outlet />` in `__root.tsx`; nav items are defined once in `src/components/layout/nav.ts`.
+- UI strings live only in `src/i18n/locales/*.ts` (en is the typed source shape; others must satisfy `Dictionary`); components use `useI18n().t(key)` — adding a language means adding a dictionary + `UI_LOCALES` entry, no component edits.
+- Interface locale (UI_LOCALES) is separate from content languages (CONTENT_LANGUAGES, all "untested" until backend-verified); RTL is driven by `<html dir>` plus logical utilities (ms/ps/text-start) and `rtl:` flips on directional icons.
