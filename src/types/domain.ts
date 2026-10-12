@@ -35,6 +35,19 @@ export type UserRole = "administrator" | "analyst" | "reviewer";
 
 export type Origin = "user" | "system";
 
+/** BCP-47-style language code, e.g. "ar", "en". See src/i18n/config.ts. */
+export type LanguageCode = string;
+
+export type TranslationStatus = "original" | "not_required" | "pending" | "machine_translated" | "human_verified" | "unavailable";
+
+/** A translation linked to — never replacing — the original evidence text. */
+export interface TranslatedExcerpt {
+  language: LanguageCode;
+  text: string;
+  status: TranslationStatus;
+  qualityWarning?: string | undefined;
+}
+
 export interface Evidence {
   id: string;
   title: string;
@@ -47,6 +60,11 @@ export interface Evidence {
   kind: "fact" | "assumption";
   verificationStatus: "verified" | "unverified" | "disputed";
   analysisId?: string | undefined;
+  sourceLanguage?: LanguageCode | undefined;
+  translationStatus: TranslationStatus;
+  /** Original text as extracted/entered. Always preserved. */
+  originalText?: string | undefined;
+  translations?: TranslatedExcerpt[] | undefined;
 }
 
 export interface Alternative {
@@ -132,6 +150,10 @@ export interface Analysis {
   constraints?: string | undefined;
   timeHorizon?: string | undefined;
   status: AnalysisStatus;
+  inputLanguage?: LanguageCode | undefined;
+  documentLanguage?: LanguageCode | undefined;
+  analysisLanguage?: LanguageCode | undefined;
+  reportLanguage?: LanguageCode | undefined;
   author?: string | undefined;
   createdAt: ISODate;
   updatedAt: ISODate;
@@ -148,15 +170,8 @@ export interface Analysis {
 
 export interface Report {
   analysisId: string;
+  language: LanguageCode;
   generatedAt: ISODate;
-  sections: { key: string; title: string; content: string; provenance: Recommendation["generatedBy"] | "user_assumption" | "human_decision" }[];
+  sections: { key: string; title: string; content: string; provenance: Recommendation["generatedBy"] | "user_assumption" | "human_decision" | "translation" }[];
 }
 
-export const CATEGORY_LABELS: Record<DomainCategory, string> = {
-  equipment_readiness: "Equipment readiness & predictive maintenance",
-  logistics: "Logistics & resource allocation",
-  reliability_risk: "Reliability & operational risk",
-  strategic_planning: "Strategic planning (high-level alternatives)",
-  evidence_analysis: "Evidence-based analysis & documentation",
-  general: "General decision support",
-};
