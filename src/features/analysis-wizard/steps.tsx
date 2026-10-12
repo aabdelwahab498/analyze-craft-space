@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,7 +14,7 @@ import { Library, ListChecks, Scale } from "lucide-react";
 
 type StepProps = { draft: AnalysisDraft; update: (patch: Partial<AnalysisDraft>) => void };
 
-function Field({ id, label, hint, children, required }: { id: string; label: string; hint?: string; children: React.ReactNode; required?: boolean }) {
+function Field({ id, label, hint, children, required }: { id: string; label: string; hint?: string; children: ReactNode; required?: boolean }) {
   return (
     <div className="space-y-1.5">
       <Label htmlFor={id}>

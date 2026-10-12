@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AnalysesIndexRouteImport } from './routes/analyses.index'
+import { Route as AnalysesIdRouteImport } from './routes/analyses.$id'
+import { Route as AnalysesNewRouteImport } from './routes/analyses.new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesIndexRoute = AnalysesIndexRouteImport.update({
+  id: '/analyses/',
+  path: '/analyses/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesIdRoute = AnalysesIdRouteImport.update({
+  id: '/analyses/$id',
+  path: '/analyses/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysesNewRoute = AnalysesNewRouteImport.update({
+  id: '/analyses/new',
+  path: '/analyses/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/': typeof AnalysesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses': typeof AnalysesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/': typeof AnalysesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/analyses/$id' | '/analyses/new' | '/analyses/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/analyses/$id' | '/analyses/new' | '/analyses'
+  id: '__root__' | '/' | '/analyses/$id' | '/analyses/new' | '/analyses/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AnalysesIdRoute: typeof AnalysesIdRoute
+  AnalysesNewRoute: typeof AnalysesNewRoute
+  AnalysesIndexRoute: typeof AnalysesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/': {
+      id: '/analyses/'
+      path: '/analyses'
+      fullPath: '/analyses/'
+      preLoaderRoute: typeof AnalysesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/$id': {
+      id: '/analyses/$id'
+      path: '/analyses/$id'
+      fullPath: '/analyses/$id'
+      preLoaderRoute: typeof AnalysesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analyses/new': {
+      id: '/analyses/new'
+      path: '/analyses/new'
+      fullPath: '/analyses/new'
+      preLoaderRoute: typeof AnalysesNewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AnalysesIdRoute: AnalysesIdRoute,
+  AnalysesNewRoute: AnalysesNewRoute,
+  AnalysesIndexRoute: AnalysesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { AlertTriangle, Check, ChevronLeft, ChevronRight, Info, Send } from "lucide-react";
@@ -159,7 +159,7 @@ export function NewAnalysisWizard() {
 }
 
 function ReviewSummary({ draft, all, onEdit }: { draft: AnalysisDraft; all: ReturnType<typeof validateAll>; onEdit: (s: number) => void }) {
-  const Section = ({ i, title, children }: { i: number; title: string; children: React.ReactNode }) => (
+  const Section = ({ i, title, children }: { i: number; title: string; children: ReactNode }) => (
     <section className="rounded-lg border p-4">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="text-sm font-semibold">{title}</h3>
