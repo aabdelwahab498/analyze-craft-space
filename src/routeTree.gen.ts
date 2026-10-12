@@ -16,9 +16,27 @@ import { Route as MethodologyRouteImport } from './routes/methodology'
 import { Route as ReportsRouteImport } from './routes/reports'
 import { Route as RisksRouteImport } from './routes/risks'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminAuditRouteImport } from './routes/admin.audit'
+import { Route as AdminUsersRouteImport } from './routes/admin.users'
+import { Route as AgentsIndexRouteImport } from './routes/agents.index'
+import { Route as AgentsActivityRouteImport } from './routes/agents.activity'
+import { Route as AgentsEvaluationRouteImport } from './routes/agents.evaluation'
+import { Route as AgentsWorkflowsRouteImport } from './routes/agents.workflows'
 import { Route as AnalysesIndexRouteImport } from './routes/analyses.index'
 import { Route as AnalysesIdRouteImport } from './routes/analyses.$id'
 import { Route as AnalysesNewRouteImport } from './routes/analyses.new'
+import { Route as DefenseIndexRouteImport } from './routes/defense.index'
+import { Route as DefenseLibraryRouteImport } from './routes/defense.library'
+import { Route as DefenseLogisticsRouteImport } from './routes/defense.logistics'
+import { Route as DefenseMaintenanceRouteImport } from './routes/defense.maintenance'
+import { Route as DefenseReadinessRouteImport } from './routes/defense.readiness'
+import { Route as DevIndexRouteImport } from './routes/dev.index'
+import { Route as DevApiRouteImport } from './routes/dev.api'
+import { Route as DevArchitectureRouteImport } from './routes/dev.architecture'
+import { Route as DevIntegrationsRouteImport } from './routes/dev.integrations'
+import { Route as DevReleasesRouteImport } from './routes/dev.releases'
+import { Route as DevTestsRouteImport } from './routes/dev.tests'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -55,6 +73,41 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/admin/',
+  path: '/admin/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminAuditRoute = AdminAuditRouteImport.update({
+  id: '/admin/audit',
+  path: '/admin/audit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/admin/users',
+  path: '/admin/users',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsIndexRoute = AgentsIndexRouteImport.update({
+  id: '/agents/',
+  path: '/agents/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsActivityRoute = AgentsActivityRouteImport.update({
+  id: '/agents/activity',
+  path: '/agents/activity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsEvaluationRoute = AgentsEvaluationRouteImport.update({
+  id: '/agents/evaluation',
+  path: '/agents/evaluation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgentsWorkflowsRoute = AgentsWorkflowsRouteImport.update({
+  id: '/agents/workflows',
+  path: '/agents/workflows',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnalysesIndexRoute = AnalysesIndexRouteImport.update({
   id: '/analyses/',
   path: '/analyses/',
@@ -70,6 +123,61 @@ const AnalysesNewRoute = AnalysesNewRouteImport.update({
   path: '/analyses/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DefenseIndexRoute = DefenseIndexRouteImport.update({
+  id: '/defense/',
+  path: '/defense/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefenseLibraryRoute = DefenseLibraryRouteImport.update({
+  id: '/defense/library',
+  path: '/defense/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefenseLogisticsRoute = DefenseLogisticsRouteImport.update({
+  id: '/defense/logistics',
+  path: '/defense/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefenseMaintenanceRoute = DefenseMaintenanceRouteImport.update({
+  id: '/defense/maintenance',
+  path: '/defense/maintenance',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DefenseReadinessRoute = DefenseReadinessRouteImport.update({
+  id: '/defense/readiness',
+  path: '/defense/readiness',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevIndexRoute = DevIndexRouteImport.update({
+  id: '/dev/',
+  path: '/dev/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevApiRoute = DevApiRouteImport.update({
+  id: '/dev/api',
+  path: '/dev/api',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevArchitectureRoute = DevArchitectureRouteImport.update({
+  id: '/dev/architecture',
+  path: '/dev/architecture',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevIntegrationsRoute = DevIntegrationsRouteImport.update({
+  id: '/dev/integrations',
+  path: '/dev/integrations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevReleasesRoute = DevReleasesRouteImport.update({
+  id: '/dev/releases',
+  path: '/dev/releases',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DevTestsRoute = DevTestsRouteImport.update({
+  id: '/dev/tests',
+  path: '/dev/tests',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -79,9 +187,27 @@ export interface FileRoutesByFullPath {
   '/reports': typeof ReportsRoute
   '/risks': typeof RisksRoute
   '/settings': typeof SettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/agents/activity': typeof AgentsActivityRoute
+  '/agents/evaluation': typeof AgentsEvaluationRoute
+  '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/defense/library': typeof DefenseLibraryRoute
+  '/defense/logistics': typeof DefenseLogisticsRoute
+  '/defense/maintenance': typeof DefenseMaintenanceRoute
+  '/defense/readiness': typeof DefenseReadinessRoute
+  '/dev/api': typeof DevApiRoute
+  '/dev/architecture': typeof DevArchitectureRoute
+  '/dev/integrations': typeof DevIntegrationsRoute
+  '/dev/releases': typeof DevReleasesRoute
+  '/dev/tests': typeof DevTestsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/agents/': typeof AgentsIndexRoute
   '/analyses/': typeof AnalysesIndexRoute
+  '/defense/': typeof DefenseIndexRoute
+  '/dev/': typeof DevIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +217,27 @@ export interface FileRoutesByTo {
   '/reports': typeof ReportsRoute
   '/risks': typeof RisksRoute
   '/settings': typeof SettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/agents/activity': typeof AgentsActivityRoute
+  '/agents/evaluation': typeof AgentsEvaluationRoute
+  '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/defense/library': typeof DefenseLibraryRoute
+  '/defense/logistics': typeof DefenseLogisticsRoute
+  '/defense/maintenance': typeof DefenseMaintenanceRoute
+  '/defense/readiness': typeof DefenseReadinessRoute
+  '/dev/api': typeof DevApiRoute
+  '/dev/architecture': typeof DevArchitectureRoute
+  '/dev/integrations': typeof DevIntegrationsRoute
+  '/dev/releases': typeof DevReleasesRoute
+  '/dev/tests': typeof DevTestsRoute
+  '/admin': typeof AdminIndexRoute
+  '/agents': typeof AgentsIndexRoute
   '/analyses': typeof AnalysesIndexRoute
+  '/defense': typeof DefenseIndexRoute
+  '/dev': typeof DevIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +248,27 @@ export interface FileRoutesById {
   '/reports': typeof ReportsRoute
   '/risks': typeof RisksRoute
   '/settings': typeof SettingsRoute
+  '/admin/audit': typeof AdminAuditRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/agents/activity': typeof AgentsActivityRoute
+  '/agents/evaluation': typeof AgentsEvaluationRoute
+  '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/defense/library': typeof DefenseLibraryRoute
+  '/defense/logistics': typeof DefenseLogisticsRoute
+  '/defense/maintenance': typeof DefenseMaintenanceRoute
+  '/defense/readiness': typeof DefenseReadinessRoute
+  '/dev/api': typeof DevApiRoute
+  '/dev/architecture': typeof DevArchitectureRoute
+  '/dev/integrations': typeof DevIntegrationsRoute
+  '/dev/releases': typeof DevReleasesRoute
+  '/dev/tests': typeof DevTestsRoute
+  '/admin/': typeof AdminIndexRoute
+  '/agents/': typeof AgentsIndexRoute
   '/analyses/': typeof AnalysesIndexRoute
+  '/defense/': typeof DefenseIndexRoute
+  '/dev/': typeof DevIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,9 +280,27 @@ export interface FileRouteTypes {
     | '/reports'
     | '/risks'
     | '/settings'
+    | '/admin/audit'
+    | '/admin/users'
+    | '/agents/activity'
+    | '/agents/evaluation'
+    | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/defense/library'
+    | '/defense/logistics'
+    | '/defense/maintenance'
+    | '/defense/readiness'
+    | '/dev/api'
+    | '/dev/architecture'
+    | '/dev/integrations'
+    | '/dev/releases'
+    | '/dev/tests'
+    | '/admin/'
+    | '/agents/'
     | '/analyses/'
+    | '/defense/'
+    | '/dev/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,9 +310,27 @@ export interface FileRouteTypes {
     | '/reports'
     | '/risks'
     | '/settings'
+    | '/admin/audit'
+    | '/admin/users'
+    | '/agents/activity'
+    | '/agents/evaluation'
+    | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/defense/library'
+    | '/defense/logistics'
+    | '/defense/maintenance'
+    | '/defense/readiness'
+    | '/dev/api'
+    | '/dev/architecture'
+    | '/dev/integrations'
+    | '/dev/releases'
+    | '/dev/tests'
+    | '/admin'
+    | '/agents'
     | '/analyses'
+    | '/defense'
+    | '/dev'
   id:
     | '__root__'
     | '/'
@@ -142,9 +340,27 @@ export interface FileRouteTypes {
     | '/reports'
     | '/risks'
     | '/settings'
+    | '/admin/audit'
+    | '/admin/users'
+    | '/agents/activity'
+    | '/agents/evaluation'
+    | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/defense/library'
+    | '/defense/logistics'
+    | '/defense/maintenance'
+    | '/defense/readiness'
+    | '/dev/api'
+    | '/dev/architecture'
+    | '/dev/integrations'
+    | '/dev/releases'
+    | '/dev/tests'
+    | '/admin/'
+    | '/agents/'
     | '/analyses/'
+    | '/defense/'
+    | '/dev/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,9 +371,27 @@ export interface RootRouteChildren {
   ReportsRoute: typeof ReportsRoute
   RisksRoute: typeof RisksRoute
   SettingsRoute: typeof SettingsRoute
+  AdminAuditRoute: typeof AdminAuditRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AgentsActivityRoute: typeof AgentsActivityRoute
+  AgentsEvaluationRoute: typeof AgentsEvaluationRoute
+  AgentsWorkflowsRoute: typeof AgentsWorkflowsRoute
   AnalysesIdRoute: typeof AnalysesIdRoute
   AnalysesNewRoute: typeof AnalysesNewRoute
+  DefenseLibraryRoute: typeof DefenseLibraryRoute
+  DefenseLogisticsRoute: typeof DefenseLogisticsRoute
+  DefenseMaintenanceRoute: typeof DefenseMaintenanceRoute
+  DefenseReadinessRoute: typeof DefenseReadinessRoute
+  DevApiRoute: typeof DevApiRoute
+  DevArchitectureRoute: typeof DevArchitectureRoute
+  DevIntegrationsRoute: typeof DevIntegrationsRoute
+  DevReleasesRoute: typeof DevReleasesRoute
+  DevTestsRoute: typeof DevTestsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AgentsIndexRoute: typeof AgentsIndexRoute
   AnalysesIndexRoute: typeof AnalysesIndexRoute
+  DefenseIndexRoute: typeof DefenseIndexRoute
+  DevIndexRoute: typeof DevIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -211,6 +445,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/admin'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/audit': {
+      id: '/admin/audit'
+      path: '/admin/audit'
+      fullPath: '/admin/audit'
+      preLoaderRoute: typeof AdminAuditRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/admin/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/': {
+      id: '/agents/'
+      path: '/agents'
+      fullPath: '/agents/'
+      preLoaderRoute: typeof AgentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/activity': {
+      id: '/agents/activity'
+      path: '/agents/activity'
+      fullPath: '/agents/activity'
+      preLoaderRoute: typeof AgentsActivityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/evaluation': {
+      id: '/agents/evaluation'
+      path: '/agents/evaluation'
+      fullPath: '/agents/evaluation'
+      preLoaderRoute: typeof AgentsEvaluationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agents/workflows': {
+      id: '/agents/workflows'
+      path: '/agents/workflows'
+      fullPath: '/agents/workflows'
+      preLoaderRoute: typeof AgentsWorkflowsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/analyses/': {
       id: '/analyses/'
       path: '/analyses'
@@ -232,6 +515,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalysesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/defense/': {
+      id: '/defense/'
+      path: '/defense'
+      fullPath: '/defense/'
+      preLoaderRoute: typeof DefenseIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defense/library': {
+      id: '/defense/library'
+      path: '/defense/library'
+      fullPath: '/defense/library'
+      preLoaderRoute: typeof DefenseLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defense/logistics': {
+      id: '/defense/logistics'
+      path: '/defense/logistics'
+      fullPath: '/defense/logistics'
+      preLoaderRoute: typeof DefenseLogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defense/maintenance': {
+      id: '/defense/maintenance'
+      path: '/defense/maintenance'
+      fullPath: '/defense/maintenance'
+      preLoaderRoute: typeof DefenseMaintenanceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/defense/readiness': {
+      id: '/defense/readiness'
+      path: '/defense/readiness'
+      fullPath: '/defense/readiness'
+      preLoaderRoute: typeof DefenseReadinessRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/': {
+      id: '/dev/'
+      path: '/dev'
+      fullPath: '/dev/'
+      preLoaderRoute: typeof DevIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/api': {
+      id: '/dev/api'
+      path: '/dev/api'
+      fullPath: '/dev/api'
+      preLoaderRoute: typeof DevApiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/architecture': {
+      id: '/dev/architecture'
+      path: '/dev/architecture'
+      fullPath: '/dev/architecture'
+      preLoaderRoute: typeof DevArchitectureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/integrations': {
+      id: '/dev/integrations'
+      path: '/dev/integrations'
+      fullPath: '/dev/integrations'
+      preLoaderRoute: typeof DevIntegrationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/releases': {
+      id: '/dev/releases'
+      path: '/dev/releases'
+      fullPath: '/dev/releases'
+      preLoaderRoute: typeof DevReleasesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/tests': {
+      id: '/dev/tests'
+      path: '/dev/tests'
+      fullPath: '/dev/tests'
+      preLoaderRoute: typeof DevTestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -243,9 +603,27 @@ const rootRouteChildren: RootRouteChildren = {
   ReportsRoute: ReportsRoute,
   RisksRoute: RisksRoute,
   SettingsRoute: SettingsRoute,
+  AdminAuditRoute: AdminAuditRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AgentsActivityRoute: AgentsActivityRoute,
+  AgentsEvaluationRoute: AgentsEvaluationRoute,
+  AgentsWorkflowsRoute: AgentsWorkflowsRoute,
   AnalysesIdRoute: AnalysesIdRoute,
   AnalysesNewRoute: AnalysesNewRoute,
+  DefenseLibraryRoute: DefenseLibraryRoute,
+  DefenseLogisticsRoute: DefenseLogisticsRoute,
+  DefenseMaintenanceRoute: DefenseMaintenanceRoute,
+  DefenseReadinessRoute: DefenseReadinessRoute,
+  DevApiRoute: DevApiRoute,
+  DevArchitectureRoute: DevArchitectureRoute,
+  DevIntegrationsRoute: DevIntegrationsRoute,
+  DevReleasesRoute: DevReleasesRoute,
+  DevTestsRoute: DevTestsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AgentsIndexRoute: AgentsIndexRoute,
   AnalysesIndexRoute: AnalysesIndexRoute,
+  DefenseIndexRoute: DefenseIndexRoute,
+  DevIndexRoute: DevIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

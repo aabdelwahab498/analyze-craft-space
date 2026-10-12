@@ -1,3 +1,5 @@
+import { enPlatform } from "./en.platform";
+
 /** English (source) dictionary. Every other locale must match this shape. */
 export const en = {
   common: {
@@ -370,4 +372,5 @@ export const en = {
     notConfigured: "not configured",
     status: "Status",
   },
+  ...enPlatform,
 };

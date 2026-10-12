@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Moon, Sun, UserCircle2, Waypoints } from "lucide-react";
+import { Moon, Sun, UserCircle2, Compass } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -28,14 +28,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/hooks/use-theme";
 import { useI18n } from "@/i18n";
-import { NAV_ITEMS, titleKeyForPath } from "./nav";
+import { titleKeyForPath, visibleGroups } from "./nav";
 import { BackendStatus } from "./BackendStatus";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
   if (to === "/analyses") return pathname === "/analyses" || (/^\/analyses\/[^/]+$/.test(pathname) && pathname !== "/analyses/new");
-  return pathname === to || pathname.startsWith(to + "/");
+  return pathname === to;
 }
 
 function AppSidebar() {
@@ -43,10 +43,11 @@ function AppSidebar() {
   const { t, dir } = useI18n();
   return (
     <Sidebar collapsible="icon" side={dir === "rtl" ? "right" : "left"}>
+      <div className="flag-rule" aria-hidden />
       <SidebarHeader>
         <Link to="/" className="flex items-center gap-2 px-2 py-2">
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-            <Waypoints className="h-4 w-4" aria-hidden />
+            <Compass className="h-4 w-4" aria-hidden />
           </div>
           <div className="leading-tight group-data-[collapsible=icon]:hidden">
             <p className="font-display text-sm font-semibold text-sidebar-accent-foreground">{t("common.appName")}</p>
@@ -55,26 +56,31 @@ function AppSidebar() {
         </Link>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>{t("common.workspace")}</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {NAV_ITEMS.map((item) => (
-                <SidebarMenuItem key={item.to}>
-                  <SidebarMenuButton asChild isActive={isActive(pathname, item.to)} tooltip={t(item.label)}>
-                    <Link to={item.to}>
-                      <item.icon aria-hidden />
-                      <span>{t(item.label)}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {visibleGroups(null).map((group) => (
+          <SidebarGroup key={group.label}>
+            <SidebarGroupLabel>{t(group.label)}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {group.items.map((item) => (
+                  <SidebarMenuItem key={item.to}>
+                    <SidebarMenuButton asChild isActive={isActive(pathname, item.to)} tooltip={t(item.label)}>
+                      <Link to={item.to}>
+                        <item.icon aria-hidden />
+                        <span>{t(item.label)}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ))}
       </SidebarContent>
       <SidebarFooter>
-        <p className="px-2 pb-2 text-[11px] leading-snug text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">{t("common.footerNote")}</p>
+        <div className="space-y-1 px-2 pb-2 text-[11px] leading-snug text-sidebar-foreground/60 group-data-[collapsible=icon]:hidden">
+          <p>{t("common.footerNote")}</p>
+          <p>{t("navx.roleNote")}</p>
+        </div>
       </SidebarFooter>
     </Sidebar>
   );

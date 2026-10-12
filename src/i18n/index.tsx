@@ -73,8 +73,20 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }
 
+/** English fallback so a missing provider (e.g. during hot reload) never blanks the app. */
+const FALLBACK: I18nValue = {
+  locale: DEFAULT_LOCALE,
+  dir: "ltr",
+  setLocale: () => {},
+  dict: en,
+  t: (key, vars) => translate(en, key, vars),
+  formatDate: (iso) => {
+    const d = new Date(iso);
+    return Number.isNaN(d.getTime()) ? iso : new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(d);
+  },
+  formatNumber: (n) => new Intl.NumberFormat("en-US").format(n),
+};
+
 export function useI18n() {
-  const ctx = useContext(I18nContext);
-  if (!ctx) throw new Error("useI18n must be used within I18nProvider");
-  return ctx;
+  return useContext(I18nContext) ?? FALLBACK;
 }
