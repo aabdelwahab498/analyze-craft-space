@@ -14,5 +14,5 @@ export const Route = createFileRoute("/risks")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: () => <BackendRequiredPage ns="risks" icon={ShieldAlert} />,
+  component: () => <BackendRequiredPage ns="risks" icon={ShieldAlert}><ResearcherSources /></BackendRequiredPage>,
 });
