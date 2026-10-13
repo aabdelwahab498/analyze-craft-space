@@ -1,5 +1,6 @@
 import type { Dictionary } from "../types";
 import { arPlatform } from "./ar.platform";
+import { arStrategic } from "./ar.strategic";
 
 /** Arabic dictionary. Technical identifiers (URLs, env vars, API names) stay in Latin script. */
 export const ar: Dictionary = {
@@ -376,4 +377,5 @@ export const ar: Dictionary = {
     status: "الحالة",
   },
   ...arPlatform,
+  ...arStrategic,
 };
