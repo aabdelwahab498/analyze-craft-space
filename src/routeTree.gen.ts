@@ -28,6 +28,7 @@ import { Route as AgentsWorkflowsRouteImport } from './routes/agents.workflows'
 import { Route as AnalysesIndexRouteImport } from './routes/analyses.index'
 import { Route as AnalysesIdRouteImport } from './routes/analyses.$id'
 import { Route as AnalysesNewRouteImport } from './routes/analyses.new'
+import { Route as AnalysesStrategicRouteImport } from './routes/analyses.strategic'
 import { Route as DefenseIndexRouteImport } from './routes/defense.index'
 import { Route as DefenseLibraryRouteImport } from './routes/defense.library'
 import { Route as DefenseLogisticsRouteImport } from './routes/defense.logistics'
@@ -39,6 +40,14 @@ import { Route as DevArchitectureRouteImport } from './routes/dev.architecture'
 import { Route as DevIntegrationsRouteImport } from './routes/dev.integrations'
 import { Route as DevReleasesRouteImport } from './routes/dev.releases'
 import { Route as DevTestsRouteImport } from './routes/dev.tests'
+import { Route as AnalysesStrategicIndexRouteImport } from './routes/analyses.strategic.index'
+import { Route as AnalysesStrategicAssessmentRouteImport } from './routes/analyses.strategic.assessment'
+import { Route as AnalysesStrategicComparisonRouteImport } from './routes/analyses.strategic.comparison'
+import { Route as AnalysesStrategicEvidenceRouteImport } from './routes/analyses.strategic.evidence'
+import { Route as AnalysesStrategicFindingsRouteImport } from './routes/analyses.strategic.findings'
+import { Route as AnalysesStrategicIndicatorsRouteImport } from './routes/analyses.strategic.indicators'
+import { Route as AnalysesStrategicReportsRouteImport } from './routes/analyses.strategic.reports'
+import { Route as AnalysesStrategicScenariosRouteImport } from './routes/analyses.strategic.scenarios'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -135,6 +144,11 @@ const AnalysesNewRoute = AnalysesNewRouteImport.update({
   path: '/analyses/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesStrategicRoute = AnalysesStrategicRouteImport.update({
+  id: '/analyses/strategic',
+  path: '/analyses/strategic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DefenseIndexRoute = DefenseIndexRouteImport.update({
   id: '/defense/',
   path: '/defense/',
@@ -190,6 +204,53 @@ const DevTestsRoute = DevTestsRouteImport.update({
   path: '/dev/tests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesStrategicIndexRoute = AnalysesStrategicIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AnalysesStrategicRoute,
+} as any)
+const AnalysesStrategicAssessmentRoute =
+  AnalysesStrategicAssessmentRouteImport.update({
+    id: '/assessment',
+    path: '/assessment',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicComparisonRoute =
+  AnalysesStrategicComparisonRouteImport.update({
+    id: '/comparison',
+    path: '/comparison',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicEvidenceRoute =
+  AnalysesStrategicEvidenceRouteImport.update({
+    id: '/evidence',
+    path: '/evidence',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicFindingsRoute =
+  AnalysesStrategicFindingsRouteImport.update({
+    id: '/findings',
+    path: '/findings',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicIndicatorsRoute =
+  AnalysesStrategicIndicatorsRouteImport.update({
+    id: '/indicators',
+    path: '/indicators',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicReportsRoute =
+  AnalysesStrategicReportsRouteImport.update({
+    id: '/reports',
+    path: '/reports',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
+const AnalysesStrategicScenariosRoute =
+  AnalysesStrategicScenariosRouteImport.update({
+    id: '/scenarios',
+    path: '/scenarios',
+    getParentRoute: () => AnalysesStrategicRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -208,6 +269,7 @@ export interface FileRoutesByFullPath {
   '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/strategic': typeof AnalysesStrategicRouteWithChildren
   '/defense/library': typeof DefenseLibraryRoute
   '/defense/logistics': typeof DefenseLogisticsRoute
   '/defense/maintenance': typeof DefenseMaintenanceRoute
@@ -222,6 +284,14 @@ export interface FileRoutesByFullPath {
   '/analyses/': typeof AnalysesIndexRoute
   '/defense/': typeof DefenseIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
+  '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
+  '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
+  '/analyses/strategic/findings': typeof AnalysesStrategicFindingsRoute
+  '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
+  '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
+  '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/strategic/': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -253,6 +323,14 @@ export interface FileRoutesByTo {
   '/analyses': typeof AnalysesIndexRoute
   '/defense': typeof DefenseIndexRoute
   '/dev': typeof DevIndexRoute
+  '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
+  '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
+  '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
+  '/analyses/strategic/findings': typeof AnalysesStrategicFindingsRoute
+  '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
+  '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
+  '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/strategic': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -272,6 +350,7 @@ export interface FileRoutesById {
   '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/analyses/strategic': typeof AnalysesStrategicRouteWithChildren
   '/defense/library': typeof DefenseLibraryRoute
   '/defense/logistics': typeof DefenseLogisticsRoute
   '/defense/maintenance': typeof DefenseMaintenanceRoute
@@ -286,6 +365,14 @@ export interface FileRoutesById {
   '/analyses/': typeof AnalysesIndexRoute
   '/defense/': typeof DefenseIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
+  '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
+  '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
+  '/analyses/strategic/findings': typeof AnalysesStrategicFindingsRoute
+  '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
+  '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
+  '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/strategic/': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -306,6 +393,7 @@ export interface FileRouteTypes {
     | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/analyses/strategic'
     | '/defense/library'
     | '/defense/logistics'
     | '/defense/maintenance'
@@ -320,6 +408,14 @@ export interface FileRouteTypes {
     | '/analyses/'
     | '/defense/'
     | '/dev/'
+    | '/analyses/strategic/assessment'
+    | '/analyses/strategic/comparison'
+    | '/analyses/strategic/evidence'
+    | '/analyses/strategic/findings'
+    | '/analyses/strategic/indicators'
+    | '/analyses/strategic/reports'
+    | '/analyses/strategic/scenarios'
+    | '/analyses/strategic/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -351,6 +447,14 @@ export interface FileRouteTypes {
     | '/analyses'
     | '/defense'
     | '/dev'
+    | '/analyses/strategic/assessment'
+    | '/analyses/strategic/comparison'
+    | '/analyses/strategic/evidence'
+    | '/analyses/strategic/findings'
+    | '/analyses/strategic/indicators'
+    | '/analyses/strategic/reports'
+    | '/analyses/strategic/scenarios'
+    | '/analyses/strategic'
   id:
     | '__root__'
     | '/'
@@ -369,6 +473,7 @@ export interface FileRouteTypes {
     | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/analyses/strategic'
     | '/defense/library'
     | '/defense/logistics'
     | '/defense/maintenance'
@@ -383,6 +488,14 @@ export interface FileRouteTypes {
     | '/analyses/'
     | '/defense/'
     | '/dev/'
+    | '/analyses/strategic/assessment'
+    | '/analyses/strategic/comparison'
+    | '/analyses/strategic/evidence'
+    | '/analyses/strategic/findings'
+    | '/analyses/strategic/indicators'
+    | '/analyses/strategic/reports'
+    | '/analyses/strategic/scenarios'
+    | '/analyses/strategic/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -400,6 +513,7 @@ export interface RootRouteChildren {
   AgentsWorkflowsRoute: typeof AgentsWorkflowsRoute
   AnalysesIdRoute: typeof AnalysesIdRoute
   AnalysesNewRoute: typeof AnalysesNewRoute
+  AnalysesStrategicRoute: typeof AnalysesStrategicRouteWithChildren
   DefenseLibraryRoute: typeof DefenseLibraryRoute
   DefenseLogisticsRoute: typeof DefenseLogisticsRoute
   DefenseMaintenanceRoute: typeof DefenseMaintenanceRoute
@@ -550,6 +664,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalysesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/strategic': {
+      id: '/analyses/strategic'
+      path: '/analyses/strategic'
+      fullPath: '/analyses/strategic'
+      preLoaderRoute: typeof AnalysesStrategicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/defense/': {
       id: '/defense/'
       path: '/defense'
@@ -627,6 +748,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevTestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/strategic/': {
+      id: '/analyses/strategic/'
+      path: '/'
+      fullPath: '/analyses/strategic/'
+      preLoaderRoute: typeof AnalysesStrategicIndexRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/assessment': {
+      id: '/analyses/strategic/assessment'
+      path: '/assessment'
+      fullPath: '/analyses/strategic/assessment'
+      preLoaderRoute: typeof AnalysesStrategicAssessmentRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/comparison': {
+      id: '/analyses/strategic/comparison'
+      path: '/comparison'
+      fullPath: '/analyses/strategic/comparison'
+      preLoaderRoute: typeof AnalysesStrategicComparisonRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/evidence': {
+      id: '/analyses/strategic/evidence'
+      path: '/evidence'
+      fullPath: '/analyses/strategic/evidence'
+      preLoaderRoute: typeof AnalysesStrategicEvidenceRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/findings': {
+      id: '/analyses/strategic/findings'
+      path: '/findings'
+      fullPath: '/analyses/strategic/findings'
+      preLoaderRoute: typeof AnalysesStrategicFindingsRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/indicators': {
+      id: '/analyses/strategic/indicators'
+      path: '/indicators'
+      fullPath: '/analyses/strategic/indicators'
+      preLoaderRoute: typeof AnalysesStrategicIndicatorsRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/reports': {
+      id: '/analyses/strategic/reports'
+      path: '/reports'
+      fullPath: '/analyses/strategic/reports'
+      preLoaderRoute: typeof AnalysesStrategicReportsRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
+    '/analyses/strategic/scenarios': {
+      id: '/analyses/strategic/scenarios'
+      path: '/scenarios'
+      fullPath: '/analyses/strategic/scenarios'
+      preLoaderRoute: typeof AnalysesStrategicScenariosRouteImport
+      parentRoute: typeof AnalysesStrategicRoute
+    }
   }
 }
 
@@ -644,6 +821,31 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface AnalysesStrategicRouteChildren {
+  AnalysesStrategicAssessmentRoute: typeof AnalysesStrategicAssessmentRoute
+  AnalysesStrategicComparisonRoute: typeof AnalysesStrategicComparisonRoute
+  AnalysesStrategicEvidenceRoute: typeof AnalysesStrategicEvidenceRoute
+  AnalysesStrategicFindingsRoute: typeof AnalysesStrategicFindingsRoute
+  AnalysesStrategicIndicatorsRoute: typeof AnalysesStrategicIndicatorsRoute
+  AnalysesStrategicReportsRoute: typeof AnalysesStrategicReportsRoute
+  AnalysesStrategicScenariosRoute: typeof AnalysesStrategicScenariosRoute
+  AnalysesStrategicIndexRoute: typeof AnalysesStrategicIndexRoute
+}
+
+const AnalysesStrategicRouteChildren: AnalysesStrategicRouteChildren = {
+  AnalysesStrategicAssessmentRoute: AnalysesStrategicAssessmentRoute,
+  AnalysesStrategicComparisonRoute: AnalysesStrategicComparisonRoute,
+  AnalysesStrategicEvidenceRoute: AnalysesStrategicEvidenceRoute,
+  AnalysesStrategicFindingsRoute: AnalysesStrategicFindingsRoute,
+  AnalysesStrategicIndicatorsRoute: AnalysesStrategicIndicatorsRoute,
+  AnalysesStrategicReportsRoute: AnalysesStrategicReportsRoute,
+  AnalysesStrategicScenariosRoute: AnalysesStrategicScenariosRoute,
+  AnalysesStrategicIndexRoute: AnalysesStrategicIndexRoute,
+}
+
+const AnalysesStrategicRouteWithChildren =
+  AnalysesStrategicRoute._addFileChildren(AnalysesStrategicRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
@@ -659,6 +861,7 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsWorkflowsRoute: AgentsWorkflowsRoute,
   AnalysesIdRoute: AnalysesIdRoute,
   AnalysesNewRoute: AnalysesNewRoute,
+  AnalysesStrategicRoute: AnalysesStrategicRouteWithChildren,
   DefenseLibraryRoute: DefenseLibraryRoute,
   DefenseLogisticsRoute: DefenseLogisticsRoute,
   DefenseMaintenanceRoute: DefenseMaintenanceRoute,
