@@ -1,14 +1,18 @@
-# Welcome to your Lovable project
+# Analyze Craft Space
+
+Build this as a completely new and independent project named AI Decision Intelligence Platform. Do not modify, reuse, or connect to Samir AI Tutor Pro or any other existing project. Follow the approved build brief and phased implementation plan. Start with the design system, responsive application shell, navigation, dashboard, and New Analysis workflow. Keep all mock data clearly labeled, do not fabricate AI results, and prepare a clean API integration layer for the future FastAPI backend. Prioritize clean architecture, reusable components, responsive design, and a successful production build. Do not implement backend functionality that has not been specified or verified.
 
 This project was built with [Lovable](https://lovable.dev).
 
+**Live app**: https://analyze-craft-space.lovable.app
+
 ## Build with Lovable
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+Continue developing this project in the [Lovable editor](https://lovable.dev/projects/8e5fc346-b8f8-4722-8d39-42fe47ca0c33).
 
 - **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
+- **Stay in sync**: every change made in Lovable is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
