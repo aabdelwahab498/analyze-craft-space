@@ -17,6 +17,8 @@ export const ARCH_LAYERS: { key: "frontend" | "backend" | "engine" | "orchestrat
 ];
 
 export const COMPONENT_INVENTORY: { area: string; status: ImplStatus }[] = [
+  { area: "Strategic assessment: session working forms, evidence quality and report preview", status: "implemented_frontend" },
+  { area: "Strategic persistence, AI, retrieval, approval and durable audit", status: "planned" },
   { area: "App shell, grouped navigation, themes", status: "implemented_frontend" },
   { area: "i18n (en/ar), RTL/LTR", status: "implemented_frontend" },
   { area: "New Analysis wizard + validation", status: "implemented_frontend" },

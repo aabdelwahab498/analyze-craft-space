@@ -14,12 +14,13 @@ import { definitionSchema, newAssessment, STRATEGIC_CATEGORIES, sourceReliabilit
 import { EvidenceWorkspace } from "./EvidenceWorkspace";
 import { AnalysisWorkspace, ComparisonWorkspace } from "./AnalysisWorkspaces";
 import { ReportWorkspace } from "./ReportWorkspace";
+import { useStrategicDrafts } from "./context";
 
 export type WorkspaceSection = "overview" | "assessment" | "indicators" | "findings" | "scenarios" | "evidence" | "comparison" | "reports";
 export function StrategicWorkspace({ section }: { section: WorkspaceSection }) {
   const { t, formatDate } = useI18n();
-  const [assessments, setAssessments] = useState<StrategicAssessment[]>(() => [newAssessment("working-1")]);
-  const [selected, setSelected] = useState("working-1"); const [message, setMessage] = useState("");
+  const { assessments, setAssessments, selected, setSelected } = useStrategicDrafts();
+  const [message, setMessage] = useState("");
   const [question, setQuestion] = useState(""); const [aiSources, setAiSources] = useState<string[]>([]);
   const a = assessments.find((entry) => entry.id === selected) ?? assessments[0];
   if (!a) return null;

@@ -26,6 +26,7 @@ import settings from "@/assets/banner-settings.jpg";
 import admin from "@/assets/banner-admin.jpg";
 import adminAudit from "@/assets/banner-admin-audit.jpg";
 import adminUsers from "@/assets/banner-admin-users.jpg";
+import strategic from "@/assets/banner-strategic.jpg";
 
 /** Unique banner per page; falls back to the section banner for unknown sub-routes. */
 const PAGE_BANNERS: Record<string, string> = {
@@ -59,6 +60,7 @@ const PAGE_BANNERS: Record<string, string> = {
 };
 
 function pick(path: string): string | null {
+  if (path.startsWith("/analyses/strategic")) return strategic;
   if (path === "/" || path === "/admin-login") return null;
   if (PAGE_BANNERS[path]) return PAGE_BANNERS[path];
   if (path.startsWith("/defense")) return defense;

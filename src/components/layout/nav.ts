@@ -118,6 +118,7 @@ export function visibleGroups(role: UserRole | null): readonly Group[] {
 }
 
 export function titleKeyForPath(pathname: string): TKey {
+  if (pathname.startsWith("/analyses/strategic")) return "strategic.title";
   if (/^\/analyses\/(?!new$)[^/]+$/.test(pathname)) return "nav.analysisDetails";
   return ALL_NAV_ITEMS.find((i) => i.to === pathname)?.label ?? "nav.overview";
 }
