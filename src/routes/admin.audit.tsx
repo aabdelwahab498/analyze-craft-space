@@ -9,6 +9,8 @@ export const Route = createFileRoute("/admin/audit")({
       { name: "description", content: "Audit Logs: backend-dependent research workspace with honest empty states." },
       { property: "og:title", content: "Audit Logs — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Audit Logs: backend-dependent research workspace with honest empty states." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <PlannedSection id="adminAudit" icon={ScrollText} />,

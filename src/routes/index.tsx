@@ -16,6 +16,8 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "Dashboard for explainable, evidence-based decision analyses and their review status." },
       { property: "og:title", content: "Overview — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Dashboard for explainable, evidence-based decision analyses and their review status." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Overview,

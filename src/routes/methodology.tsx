@@ -11,6 +11,8 @@ export const Route = createFileRoute("/methodology")({
       { name: "description", content: "The eight-stage explainable decision-support methodology, from problem definition to human review." },
       { property: "og:title", content: "Research Methodology — AI Decision Intelligence Platform" },
       { property: "og:description", content: "The eight-stage explainable decision-support methodology, from problem definition to human review." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Methodology,

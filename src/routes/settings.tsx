@@ -15,6 +15,8 @@ export const Route = createFileRoute("/settings")({
       { name: "description", content: "Profile, appearance, language, and backend connection settings." },
       { property: "og:title", content: "Settings — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Profile, appearance, language, and backend connection settings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Settings,

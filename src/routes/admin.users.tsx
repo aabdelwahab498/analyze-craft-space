@@ -9,6 +9,8 @@ export const Route = createFileRoute("/admin/users")({
       { name: "description", content: "User and Role Management: backend-dependent research workspace with honest empty states." },
       { property: "og:title", content: "User and Role Management — AI Decision Intelligence Platform" },
       { property: "og:description", content: "User and Role Management: backend-dependent research workspace with honest empty states." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <PlannedSection id="adminUsers" icon={Users} />,

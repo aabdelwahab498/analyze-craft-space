@@ -1,5 +1,6 @@
 import { enPlatform } from "./en.platform";
 import { enStrategic } from "./en.strategic";
+import { enSources } from "./en.sources";
 
 /** English (source) dictionary. Every other locale must match this shape. */
 export const en = {
@@ -376,5 +377,6 @@ export const en = {
     status: "Status",
   },
   ...enPlatform,
+  ...enSources,
   ...enStrategic,
 };
