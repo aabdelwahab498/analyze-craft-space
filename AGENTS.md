@@ -19,3 +19,4 @@
 - Sidebar groups live in `NAV_GROUPS` (src/components/layout/nav.ts); `roles` controls visibility only — never treat it as authorization.
 - Documented implementation status (architecture layers, inventory, releases) lives in `src/lib/dev-status.ts`; the proposed endpoint list lives in `API_CONTRACT` (src/lib/api/platform.ts) — Development pages read only from these so they never overstate status.
 - Admin area (/admin/*) is gated by a shared password checked server-side in `src/lib/admin-gate.functions.ts` (ADMIN_PASSWORD + encrypted SESSION_SECRET cookie) — keeps the password out of the browser; it is a gate, not per-user auth.
+- Strategic workspaces share session-only state in their parent route; no browser persistence or unverified HTTP execution is used — prevents false saved, approved, or AI-produced assessments before FastAPI verification.
