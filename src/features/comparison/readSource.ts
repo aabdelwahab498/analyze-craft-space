@@ -29,7 +29,8 @@ export async function readSource(file: File, ocr: boolean, language: string, pro
     const pdfjs = await import("pdfjs-dist");
     const { default: workerUrl } = await import("pdfjs-dist/build/pdf.worker.min.mjs?url");
     pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
-    const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false }).promise;
+    const task = pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) });
+    const pdf = await task.promise;
     try {
       if (pdf.numPages > 50) throw new Error("pages");
       const pages: string[] = [];
@@ -50,6 +51,6 @@ export async function readSource(file: File, ocr: boolean, language: string, pro
         pages.push(`[${n}]\n${text}`); page.cleanup(); progress(Math.round(n / pdf.numPages * 100));
       }
       return pages.some((p) => p.replace(/^\[\d+\]\s*/, "").trim()) ? pages.join("\n\n") : "";
-    } finally { await pdf.destroy(); }
+    } finally { await task.destroy(); }
   } finally { if (worker) await worker.terminate(); }
 }
