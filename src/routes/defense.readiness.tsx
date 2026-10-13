@@ -9,6 +9,8 @@ export const Route = createFileRoute("/defense/readiness")({
       { name: "description", content: "Equipment Readiness: backend-dependent research workspace with honest empty states." },
       { property: "og:title", content: "Equipment Readiness — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Equipment Readiness: backend-dependent research workspace with honest empty states." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <PlannedSection id="readiness" icon={Gauge} />,

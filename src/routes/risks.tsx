@@ -9,6 +9,8 @@ export const Route = createFileRoute("/risks")({
       { name: "description", content: "Risk register with likelihood, impact, evidence, mitigation, and review dates." },
       { property: "og:title", content: "Risk Assessment — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Risk register with likelihood, impact, evidence, mitigation, and review dates." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: () => <BackendRequiredPage ns="risks" icon={ShieldAlert} />,

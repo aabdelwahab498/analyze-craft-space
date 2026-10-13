@@ -17,6 +17,8 @@ export const Route = createFileRoute("/reports")({
       { name: "description", content: "Report layout separating calculated results, AI explanations, translations, assumptions, and human decisions." },
       { property: "og:title", content: "Reports — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Report layout separating calculated results, AI explanations, translations, assumptions, and human decisions." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Reports,

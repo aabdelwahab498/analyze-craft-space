@@ -16,6 +16,8 @@ export const Route = createFileRoute("/analyses/$id")({
       { name: "description", content: "Structured analysis workspace: evidence, alternatives, results, risk, sensitivity, and human review." },
       { property: "og:title", content: "Analysis Details — AI Decision Intelligence Platform" },
       { property: "og:description", content: "Structured analysis workspace with explainable results and human review." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AnalysisDetails,
