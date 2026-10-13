@@ -1,8 +1,10 @@
 # Strategic assessment module
 ## Comparison researcher sources
-- [ ] Add links, files, pasted text and existing-library source selection.
-- [ ] Extract PDF/Word/text and Arabic/English OCR with researcher review.
-- [ ] Verify source add/read/review/remove and metadata; retain honest temporary storage and unavailable ranking states.
+- [x] Add links, files, pasted text and existing-library source selection; library records remain unavailable until the existing service is connected.
+- [x] Extract PDF/Word/text and Arabic/English OCR with researcher review.
+- [x] Verify source add/read/review/remove and metadata; retain honest temporary storage and unavailable ranking states.
+
+Comparison verification: eight targeted tests passed; browser read TXT, PDF and DOCX and recognized an image using Arabic+English OCR, confirmed review and removal, Arabic RTL, no page errors, and latest harness build OK. Source persistence and automatic website retrieval remain unconnected; OCR extracts text, not analytical rankings.
 
 - [x] Add the strategic assessment entry inside My Analyses, preserving existing navigation.
 - [x] Build bilingual definition, indicators, evidence, findings, scenarios, comparison, and report workspaces.
