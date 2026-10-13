@@ -1,4 +1,4 @@
-export const enSources = { researcherSources: {
+export const enSources = { similarReports: { title: "Similar reports & suggestions", description: "Reports related to your research to support a sound decision and proposals.", unavailable: "No similar reports are shown: the report search and recommendation service is not connected yet. Nothing is generated or suggested automatically.", hint: "Once connected, related reports will be listed with their sources, and every suggestion will require researcher review before use in a decision." }, researcherSources: {
   title: "Researcher sources", description: "Sources for the alternatives comparison",
   temporary: "Temporary attachments only: leaving this page or refreshing removes them. They are not saved or used to calculate rankings.",
   link: "Source link", upload: "Upload files", library: "Evidence library", paste: "Paste source text",
