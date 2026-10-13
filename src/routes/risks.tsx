@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ShieldAlert } from "lucide-react";
 import { BackendRequiredPage } from "@/components/common/BackendRequiredPage";
+import { ResearcherSources } from "@/features/comparison/ResearcherSources";
 
 export const Route = createFileRoute("/risks")({
   head: () => ({
