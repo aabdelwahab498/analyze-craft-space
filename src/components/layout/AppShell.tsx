@@ -122,10 +122,6 @@ function TopBar() {
               <p className="text-sm font-medium">{t("common.notSignedIn")}</p>
               <p className="text-xs text-muted-foreground">{t("common.signInByBackend")}</p>
             </DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link to="/settings">{t("nav.settings")}</Link>
-            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
