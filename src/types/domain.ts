@@ -175,3 +175,96 @@ export interface Report {
   sections: { key: string; title: string; content: string; provenance: Recommendation["generatedBy"] | "user_assumption" | "human_decision" | "translation" }[];
 }
 
+/** Public-source, strategic-only assessment models. No backend contract is verified. */
+export type StrategicCategory = "political" | "economic" | "defense" | "infrastructure" | "technology" | "social" | "information" | "international";
+export type StrategicConfidence = "high" | "moderate" | "low" | "insufficient";
+export type StrategicReviewStatus = "draft" | "evidence_review" | "analytical_review" | "approved" | "returned";
+export type StrategicSourceCategory = "government" | "international" | "research" | "academic" | "institute" | "news" | "company" | "dataset";
+export type EvidenceClassification = "fact" | "estimate" | "hypothesis" | "unknown";
+export type SourceQualityKey = "credibility" | "directness" | "transparency" | "recency" | "corroboration" | "bias" | "completeness" | "translation";
+export interface StrategicEvidence {
+  id: string;
+  title: string;
+  publisher: string;
+  url: string;
+  publishedAt: string;
+  accessedAt: string;
+  language: "ar" | "en";
+  category: StrategicSourceCategory;
+  indicator: StrategicCategory;
+  entity: string;
+  excerpt: string;
+  passage: string;
+  classification: EvidenceClassification;
+  accessibility: "unchecked" | "accessible" | "inaccessible";
+  corroboratingIds: string[];
+  contradictoryIds: string[];
+  notes: string;
+  reviewStatus: "unreviewed" | "analyst_checked";
+  quality: Record<SourceQualityKey, number | null>;
+}
+export interface StrategicFinding {
+  id: string;
+  kind: "strength" | "constraint" | "resilience" | "unknown";
+  statement: string;
+  evidenceIds: string[];
+  contradictoryIds: string[];
+  confidence: StrategicConfidence;
+  relevance: string;
+  verifiedAt: string;
+  commentary: string;
+  reviewStatus: "unreviewed" | "analyst_checked";
+}
+export interface StrategicIndicator {
+  id: string;
+  category: StrategicCategory;
+  entity: string;
+  name: string;
+  definition: string;
+  unit: string;
+  period: string;
+  value: number | null;
+  evidenceId: string;
+  updatedAt: string;
+  limitations: string;
+}
+export interface StrategicScenario {
+  id: string;
+  kind: "baseline" | "alternative";
+  title: string;
+  assumptions: string;
+  observableIndicators: string;
+  consequences: string;
+  strengthen: string;
+  weaken: string;
+  evidenceIds: string[];
+  confidence: StrategicConfidence;
+  reviewAt: string;
+  triggers: string;
+}
+export interface StrategicAssessment {
+  id: string;
+  title: string;
+  entity: string;
+  question: string;
+  topic: string;
+  geography: string;
+  horizon: string;
+  startAt: string;
+  endAt: string;
+  cutoffAt: string;
+  languages: ("ar" | "en")[];
+  context: string;
+  assumptions: string;
+  categories: StrategicCategory[];
+  evidence: StrategicEvidence[];
+  indicators: StrategicIndicator[];
+  findings: StrategicFinding[];
+  scenarios: StrategicScenario[];
+  reviewStatus: StrategicReviewStatus;
+  reviewComments: string;
+  qualityWeights: Record<SourceQualityKey, number>;
+  staleAfterDays: number;
+  audit: { id: string; at: string; action: "definition" | "evidence" | "indicator" | "finding" | "scenario" | "methodology" | "review"; target: string; rationale: string }[];
+}
+

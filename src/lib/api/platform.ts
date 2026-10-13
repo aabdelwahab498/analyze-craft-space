@@ -36,6 +36,8 @@ export interface ContractEndpoint {
 
 /** Technical documentation (identifiers kept in English in every locale). */
 export const API_CONTRACT: ContractEndpoint[] = [
+  { method: "POST", path: "/api/v1/strategic-assessments", purpose: "PROPOSED ONLY: StrategicAssessment creation → StrategicAssessment; authenticated analyst + ownership required; no execution enabled", status: "proposed" },
+  { method: "GET", path: "/api/v1/strategic-assessments/{id}", purpose: "PROPOSED ONLY: retrieve StrategicAssessment; owner/reviewer access required; missing persistence and verified permissions", status: "proposed" },
   { method: "POST", path: "/api/v1/analyses", purpose: "Create analysis (CreateAnalysisRequest, incl. input/analysis/report_language)", status: "proposed" },
   { method: "GET", path: "/api/v1/analyses", purpose: "List analyses → ListAnalysesResponse", status: "proposed" },
   { method: "GET", path: "/api/v1/analyses/{id}", purpose: "Get analysis → Analysis", status: "proposed" },

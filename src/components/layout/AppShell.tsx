@@ -35,7 +35,7 @@ import { LanguageSwitcher } from "./LanguageSwitcher";
 
 function isActive(pathname: string, to: string) {
   if (to === "/") return pathname === "/";
-  if (to === "/analyses") return pathname === "/analyses" || (/^\/analyses\/[^/]+$/.test(pathname) && pathname !== "/analyses/new");
+  if (to === "/analyses") return pathname === "/analyses" || pathname.startsWith("/analyses/strategic") || (/^\/analyses\/[^/]+$/.test(pathname) && pathname !== "/analyses/new");
   return pathname === to;
 }
 
