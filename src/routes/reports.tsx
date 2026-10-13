@@ -9,6 +9,8 @@ import { ContentLanguageSelect } from "@/features/analysis-wizard/steps";
 import { DICTIONARIES, translate, useI18n } from "@/i18n";
 import { CONTENT_LANGUAGES, type Locale } from "@/i18n/config";
 import type { TKey } from "@/i18n/types";
+import { ResearcherSources } from "@/features/comparison/ResearcherSources";
+import { FileSearch } from "lucide-react";
 
 export const Route = createFileRoute("/reports")({
   head: () => ({
@@ -90,6 +92,17 @@ function Reports() {
               <span className={`w-fit whitespace-nowrap rounded-full px-2 py-0.5 text-xs ${PROV_CLS[p]}`}>{rt(`reports.prov.${p}`)}</span>
             </div>
           ))}
+        </CardContent>
+      </Card>
+      <ResearcherSources />
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-base"><FileSearch className="size-4" /> {t("similarReports.title")}</CardTitle>
+          <p className="text-sm text-muted-foreground">{t("similarReports.description")}</p>
+        </CardHeader>
+        <CardContent className="space-y-2">
+          <p className="rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">{t("similarReports.unavailable")}</p>
+          <p className="text-xs text-muted-foreground">{t("similarReports.hint")}</p>
         </CardContent>
       </Card>
     </div>
