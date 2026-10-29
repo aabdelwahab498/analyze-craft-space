@@ -180,12 +180,12 @@ export const enPlatform = {
   },
   adminGate: {
     title: "Admin access",
-    description: "Enter the admin email and password to continue.",
-    email: "Email",
+    description: "Enter the admin username and password to continue.",
+    username: "Username",
     password: "Password",
     submit: "Enter",
-    wrong: "Incorrect email or password",
-    notSet: "Admin email or password is not configured yet.",
+    wrong: "Incorrect username or password",
+    notSet: "Admin username or password is not configured yet.",
     lock: "Lock admin",
   },
   admin: {
