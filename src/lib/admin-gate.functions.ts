@@ -31,10 +31,10 @@ export const unlockAdmin = createServerFn({ method: "POST" })
     password: String(d?.password ?? "").slice(0, 256),
   }))
   .handler(async ({ data }) => {
-    const expected = process.env["ADMIN_PASSWORD"];
+    const expected = process.env["ADMIN_PASSWORD"] ?? "";
     const expectedUser = process.env["ADMIN_USERNAME"] ?? "";
     const expectedEmail = process.env["ADMIN_EMAIL"] ?? "";
-    if (!adminCredentialsConfigured(expectedUser, expectedEmail, expected ?? "")) {
+    if (!adminCredentialsConfigured(expectedUser, expectedEmail, expected)) {
       return { ok: false as const, reason: "notSet" as const };
     }
     const idOk = identifierMatches(data.identifier, expectedUser, expectedEmail);
