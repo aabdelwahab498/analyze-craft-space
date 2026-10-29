@@ -35,8 +35,10 @@ function AdminLogin() {
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
-    const password = String(new FormData(e.currentTarget).get("password") ?? "");
-    const res = await unlock({ data: { password } });
+    const fd = new FormData(e.currentTarget);
+    const email = String(fd.get("email") ?? "");
+    const password = String(fd.get("password") ?? "");
+    const res = await unlock({ data: { email, password } });
     setBusy(false);
     if (res.ok) await router.navigate({ to: "/admin" });
     else setError(res.reason);
@@ -62,6 +64,10 @@ function AdminLogin() {
         </CardHeader>
         <CardContent>
           <form onSubmit={onSubmit} className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="email">{t("adminGate.email")}</Label>
+              <Input id="email" name="email" type="email" autoComplete="username" dir="ltr" required />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="password">{t("adminGate.password")}</Label>
               <Input id="password" name="password" type="password" autoComplete="current-password" required />
