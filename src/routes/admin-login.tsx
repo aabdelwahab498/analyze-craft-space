@@ -36,9 +36,9 @@ function AdminLogin() {
     e.preventDefault();
     setBusy(true);
     const fd = new FormData(e.currentTarget);
-    const username = String(fd.get("username") ?? "");
+    const identifier = String(fd.get("identifier") ?? "");
     const password = String(fd.get("password") ?? "");
-    const res = await unlock({ data: { username, password } });
+    const res = await unlock({ data: { identifier, password } });
     setBusy(false);
     if (res.ok) await router.navigate({ to: "/admin" });
     else setError(res.reason);
@@ -65,8 +65,16 @@ function AdminLogin() {
         <CardContent>
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="username">{t("adminGate.username")}</Label>
-              <Input id="username" name="username" type="text" autoCapitalize="none" autoComplete="username" dir="ltr" required />
+              <Label htmlFor="identifier">{t("adminGate.identifier")}</Label>
+              <Input
+                id="identifier"
+                name="identifier"
+                type="text"
+                autoCapitalize="none"
+                autoComplete="username"
+                dir="ltr"
+                required
+              />
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">{t("adminGate.password")}</Label>

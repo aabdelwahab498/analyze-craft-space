@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { useSession } from "@tanstack/react-start/server";
 import { createHash, timingSafeEqual } from "node:crypto";
+import { adminCredentialsConfigured, identifierMatches } from "./admin-identifier";
 
 type GateSession = { admin?: boolean };
 
@@ -25,17 +26,20 @@ export const getAdminStatus = createServerFn({ method: "GET" }).handler(async ()
 });
 
 export const unlockAdmin = createServerFn({ method: "POST" })
-  .inputValidator((d: { username: string; password: string }) => ({
-    username: String(d?.username ?? "").trim().toLowerCase().slice(0, 256),
+  .inputValidator((d: { identifier: string; password: string }) => ({
+    identifier: String(d?.identifier ?? "").slice(0, 256),
     password: String(d?.password ?? "").slice(0, 256),
   }))
   .handler(async ({ data }) => {
-    const expected = process.env["ADMIN_PASSWORD"];
-    const expectedUser = (process.env["ADMIN_USERNAME"] ?? "").trim().toLowerCase();
-    if (!expected || !expectedUser) return { ok: false as const, reason: "notSet" as const };
-    const emailOk = matches(data.username, expectedUser);
+    const expected = process.env["ADMIN_PASSWORD"] ?? "";
+    const expectedUser = process.env["ADMIN_USERNAME"] ?? "";
+    const expectedEmail = process.env["ADMIN_EMAIL"] ?? "";
+    if (!adminCredentialsConfigured(expectedUser, expectedEmail, expected)) {
+      return { ok: false as const, reason: "notSet" as const };
+    }
+    const idOk = identifierMatches(data.identifier, expectedUser, expectedEmail);
     const passOk = matches(data.password, expected);
-    if (!emailOk || !passOk) return { ok: false as const, reason: "wrong" as const };
+    if (!idOk || !passOk) return { ok: false as const, reason: "wrong" as const };
     const session = await useSession<GateSession>(sessionConfig());
     await session.update({ admin: true });
     return { ok: true as const };
