@@ -24,7 +24,7 @@ export function PlannedSection({ id, icon }: { id: SectionId; icon: LucideIcon }
           ))}
         </CardContent>
       </Card>
-      <EmptyState icon={icon} title={s.emptyTitle} description={`${s.emptyText} ${isApiConfigured() ? "" : t("backendPages.notConnected")}`} className="bg-tech-grid" />
+      <EmptyState icon={icon} title={isApiConfigured() ? s.emptyTitle : t("backend.notConnectedTitle")} description={`${s.emptyText} ${isApiConfigured() ? "" : t("backendPages.notConnected")}`} className="bg-tech-grid" />
     </div>
   );
 }

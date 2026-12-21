@@ -39,7 +39,7 @@ function MyAnalyses() {
       />
       <section className="flex flex-col gap-4 border-y py-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0"><div className="mb-2 flex items-center gap-2 text-primary"><Globe2 className="size-5 shrink-0" /><h2 className="text-xl font-semibold">{t("strategic.title")}</h2></div><p className="max-w-2xl text-sm text-muted-foreground">{t("strategic.description")}</p></div>
-        <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal"><Link to="/analyses/strategic">{t("strategic.open")}<ArrowRight className="shrink-0 rtl:rotate-180" /></Link></Button>
+        <Button asChild variant="outline" className="h-auto min-h-10 whitespace-normal"><Link to="/analyses/context">{t("strategic.open")}<ArrowRight className="shrink-0 rtl:rotate-180" /></Link></Button>
       </section>
       {!isApiConfigured() || q.isError ? (
         <ApiErrorState error={q.error ?? new ApiError("not_configured", "")} onRetry={() => q.refetch()} />

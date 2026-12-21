@@ -27,8 +27,14 @@ import { Route as AgentsEvaluationRouteImport } from './routes/agents.evaluation
 import { Route as AgentsWorkflowsRouteImport } from './routes/agents.workflows'
 import { Route as AnalysesIndexRouteImport } from './routes/analyses.index'
 import { Route as AnalysesIdRouteImport } from './routes/analyses.$id'
+import { Route as AnalysesContextRouteImport } from './routes/analyses.context'
 import { Route as AnalysesNewRouteImport } from './routes/analyses.new'
 import { Route as AnalysesStrategicRouteImport } from './routes/analyses.strategic'
+import { Route as AssetsIndexRouteImport } from './routes/assets.index'
+import { Route as AssetsAvailabilityRouteImport } from './routes/assets.availability'
+import { Route as AssetsLibraryRouteImport } from './routes/assets.library'
+import { Route as AssetsLogisticsRouteImport } from './routes/assets.logistics'
+import { Route as AssetsMaintenanceRouteImport } from './routes/assets.maintenance'
 import { Route as DefenseIndexRouteImport } from './routes/defense.index'
 import { Route as DefenseLibraryRouteImport } from './routes/defense.library'
 import { Route as DefenseLogisticsRouteImport } from './routes/defense.logistics'
@@ -40,6 +46,14 @@ import { Route as DevArchitectureRouteImport } from './routes/dev.architecture'
 import { Route as DevIntegrationsRouteImport } from './routes/dev.integrations'
 import { Route as DevReleasesRouteImport } from './routes/dev.releases'
 import { Route as DevTestsRouteImport } from './routes/dev.tests'
+import { Route as AnalysesContextIndexRouteImport } from './routes/analyses.context.index'
+import { Route as AnalysesContextAssessmentRouteImport } from './routes/analyses.context.assessment'
+import { Route as AnalysesContextComparisonRouteImport } from './routes/analyses.context.comparison'
+import { Route as AnalysesContextEvidenceRouteImport } from './routes/analyses.context.evidence'
+import { Route as AnalysesContextFindingsRouteImport } from './routes/analyses.context.findings'
+import { Route as AnalysesContextIndicatorsRouteImport } from './routes/analyses.context.indicators'
+import { Route as AnalysesContextReportsRouteImport } from './routes/analyses.context.reports'
+import { Route as AnalysesContextScenariosRouteImport } from './routes/analyses.context.scenarios'
 import { Route as AnalysesStrategicIndexRouteImport } from './routes/analyses.strategic.index'
 import { Route as AnalysesStrategicAssessmentRouteImport } from './routes/analyses.strategic.assessment'
 import { Route as AnalysesStrategicComparisonRouteImport } from './routes/analyses.strategic.comparison'
@@ -139,6 +153,11 @@ const AnalysesIdRoute = AnalysesIdRouteImport.update({
   path: '/analyses/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesContextRoute = AnalysesContextRouteImport.update({
+  id: '/analyses/context',
+  path: '/analyses/context',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AnalysesNewRoute = AnalysesNewRouteImport.update({
   id: '/analyses/new',
   path: '/analyses/new',
@@ -147,6 +166,31 @@ const AnalysesNewRoute = AnalysesNewRouteImport.update({
 const AnalysesStrategicRoute = AnalysesStrategicRouteImport.update({
   id: '/analyses/strategic',
   path: '/analyses/strategic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsIndexRoute = AssetsIndexRouteImport.update({
+  id: '/assets/',
+  path: '/assets/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsAvailabilityRoute = AssetsAvailabilityRouteImport.update({
+  id: '/assets/availability',
+  path: '/assets/availability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsLibraryRoute = AssetsLibraryRouteImport.update({
+  id: '/assets/library',
+  path: '/assets/library',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsLogisticsRoute = AssetsLogisticsRouteImport.update({
+  id: '/assets/logistics',
+  path: '/assets/logistics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AssetsMaintenanceRoute = AssetsMaintenanceRouteImport.update({
+  id: '/assets/maintenance',
+  path: '/assets/maintenance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DefenseIndexRoute = DefenseIndexRouteImport.update({
@@ -204,6 +248,50 @@ const DevTestsRoute = DevTestsRouteImport.update({
   path: '/dev/tests',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AnalysesContextIndexRoute = AnalysesContextIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AnalysesContextRoute,
+} as any)
+const AnalysesContextAssessmentRoute =
+  AnalysesContextAssessmentRouteImport.update({
+    id: '/assessment',
+    path: '/assessment',
+    getParentRoute: () => AnalysesContextRoute,
+  } as any)
+const AnalysesContextComparisonRoute =
+  AnalysesContextComparisonRouteImport.update({
+    id: '/comparison',
+    path: '/comparison',
+    getParentRoute: () => AnalysesContextRoute,
+  } as any)
+const AnalysesContextEvidenceRoute = AnalysesContextEvidenceRouteImport.update({
+  id: '/evidence',
+  path: '/evidence',
+  getParentRoute: () => AnalysesContextRoute,
+} as any)
+const AnalysesContextFindingsRoute = AnalysesContextFindingsRouteImport.update({
+  id: '/findings',
+  path: '/findings',
+  getParentRoute: () => AnalysesContextRoute,
+} as any)
+const AnalysesContextIndicatorsRoute =
+  AnalysesContextIndicatorsRouteImport.update({
+    id: '/indicators',
+    path: '/indicators',
+    getParentRoute: () => AnalysesContextRoute,
+  } as any)
+const AnalysesContextReportsRoute = AnalysesContextReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AnalysesContextRoute,
+} as any)
+const AnalysesContextScenariosRoute =
+  AnalysesContextScenariosRouteImport.update({
+    id: '/scenarios',
+    path: '/scenarios',
+    getParentRoute: () => AnalysesContextRoute,
+  } as any)
 const AnalysesStrategicIndexRoute = AnalysesStrategicIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -268,8 +356,13 @@ export interface FileRoutesByFullPath {
   '/agents/evaluation': typeof AgentsEvaluationRoute
   '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/context': typeof AnalysesContextRouteWithChildren
   '/analyses/new': typeof AnalysesNewRoute
   '/analyses/strategic': typeof AnalysesStrategicRouteWithChildren
+  '/assets/availability': typeof AssetsAvailabilityRoute
+  '/assets/library': typeof AssetsLibraryRoute
+  '/assets/logistics': typeof AssetsLogisticsRoute
+  '/assets/maintenance': typeof AssetsMaintenanceRoute
   '/defense/library': typeof DefenseLibraryRoute
   '/defense/logistics': typeof DefenseLogisticsRoute
   '/defense/maintenance': typeof DefenseMaintenanceRoute
@@ -282,8 +375,16 @@ export interface FileRoutesByFullPath {
   '/admin/': typeof AdminIndexRoute
   '/agents/': typeof AgentsIndexRoute
   '/analyses/': typeof AnalysesIndexRoute
+  '/assets/': typeof AssetsIndexRoute
   '/defense/': typeof DefenseIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/analyses/context/assessment': typeof AnalysesContextAssessmentRoute
+  '/analyses/context/comparison': typeof AnalysesContextComparisonRoute
+  '/analyses/context/evidence': typeof AnalysesContextEvidenceRoute
+  '/analyses/context/findings': typeof AnalysesContextFindingsRoute
+  '/analyses/context/indicators': typeof AnalysesContextIndicatorsRoute
+  '/analyses/context/reports': typeof AnalysesContextReportsRoute
+  '/analyses/context/scenarios': typeof AnalysesContextScenariosRoute
   '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
   '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
   '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
@@ -291,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
   '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
   '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/context/': typeof AnalysesContextIndexRoute
   '/analyses/strategic/': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRoutesByTo {
@@ -309,6 +411,10 @@ export interface FileRoutesByTo {
   '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
   '/analyses/new': typeof AnalysesNewRoute
+  '/assets/availability': typeof AssetsAvailabilityRoute
+  '/assets/library': typeof AssetsLibraryRoute
+  '/assets/logistics': typeof AssetsLogisticsRoute
+  '/assets/maintenance': typeof AssetsMaintenanceRoute
   '/defense/library': typeof DefenseLibraryRoute
   '/defense/logistics': typeof DefenseLogisticsRoute
   '/defense/maintenance': typeof DefenseMaintenanceRoute
@@ -321,8 +427,16 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminIndexRoute
   '/agents': typeof AgentsIndexRoute
   '/analyses': typeof AnalysesIndexRoute
+  '/assets': typeof AssetsIndexRoute
   '/defense': typeof DefenseIndexRoute
   '/dev': typeof DevIndexRoute
+  '/analyses/context/assessment': typeof AnalysesContextAssessmentRoute
+  '/analyses/context/comparison': typeof AnalysesContextComparisonRoute
+  '/analyses/context/evidence': typeof AnalysesContextEvidenceRoute
+  '/analyses/context/findings': typeof AnalysesContextFindingsRoute
+  '/analyses/context/indicators': typeof AnalysesContextIndicatorsRoute
+  '/analyses/context/reports': typeof AnalysesContextReportsRoute
+  '/analyses/context/scenarios': typeof AnalysesContextScenariosRoute
   '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
   '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
   '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
@@ -330,6 +444,7 @@ export interface FileRoutesByTo {
   '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
   '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
   '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/context': typeof AnalysesContextIndexRoute
   '/analyses/strategic': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRoutesById {
@@ -349,8 +464,13 @@ export interface FileRoutesById {
   '/agents/evaluation': typeof AgentsEvaluationRoute
   '/agents/workflows': typeof AgentsWorkflowsRoute
   '/analyses/$id': typeof AnalysesIdRoute
+  '/analyses/context': typeof AnalysesContextRouteWithChildren
   '/analyses/new': typeof AnalysesNewRoute
   '/analyses/strategic': typeof AnalysesStrategicRouteWithChildren
+  '/assets/availability': typeof AssetsAvailabilityRoute
+  '/assets/library': typeof AssetsLibraryRoute
+  '/assets/logistics': typeof AssetsLogisticsRoute
+  '/assets/maintenance': typeof AssetsMaintenanceRoute
   '/defense/library': typeof DefenseLibraryRoute
   '/defense/logistics': typeof DefenseLogisticsRoute
   '/defense/maintenance': typeof DefenseMaintenanceRoute
@@ -363,8 +483,16 @@ export interface FileRoutesById {
   '/admin/': typeof AdminIndexRoute
   '/agents/': typeof AgentsIndexRoute
   '/analyses/': typeof AnalysesIndexRoute
+  '/assets/': typeof AssetsIndexRoute
   '/defense/': typeof DefenseIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/analyses/context/assessment': typeof AnalysesContextAssessmentRoute
+  '/analyses/context/comparison': typeof AnalysesContextComparisonRoute
+  '/analyses/context/evidence': typeof AnalysesContextEvidenceRoute
+  '/analyses/context/findings': typeof AnalysesContextFindingsRoute
+  '/analyses/context/indicators': typeof AnalysesContextIndicatorsRoute
+  '/analyses/context/reports': typeof AnalysesContextReportsRoute
+  '/analyses/context/scenarios': typeof AnalysesContextScenariosRoute
   '/analyses/strategic/assessment': typeof AnalysesStrategicAssessmentRoute
   '/analyses/strategic/comparison': typeof AnalysesStrategicComparisonRoute
   '/analyses/strategic/evidence': typeof AnalysesStrategicEvidenceRoute
@@ -372,6 +500,7 @@ export interface FileRoutesById {
   '/analyses/strategic/indicators': typeof AnalysesStrategicIndicatorsRoute
   '/analyses/strategic/reports': typeof AnalysesStrategicReportsRoute
   '/analyses/strategic/scenarios': typeof AnalysesStrategicScenariosRoute
+  '/analyses/context/': typeof AnalysesContextIndexRoute
   '/analyses/strategic/': typeof AnalysesStrategicIndexRoute
 }
 export interface FileRouteTypes {
@@ -392,8 +521,13 @@ export interface FileRouteTypes {
     | '/agents/evaluation'
     | '/agents/workflows'
     | '/analyses/$id'
+    | '/analyses/context'
     | '/analyses/new'
     | '/analyses/strategic'
+    | '/assets/availability'
+    | '/assets/library'
+    | '/assets/logistics'
+    | '/assets/maintenance'
     | '/defense/library'
     | '/defense/logistics'
     | '/defense/maintenance'
@@ -406,8 +540,16 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/agents/'
     | '/analyses/'
+    | '/assets/'
     | '/defense/'
     | '/dev/'
+    | '/analyses/context/assessment'
+    | '/analyses/context/comparison'
+    | '/analyses/context/evidence'
+    | '/analyses/context/findings'
+    | '/analyses/context/indicators'
+    | '/analyses/context/reports'
+    | '/analyses/context/scenarios'
     | '/analyses/strategic/assessment'
     | '/analyses/strategic/comparison'
     | '/analyses/strategic/evidence'
@@ -415,6 +557,7 @@ export interface FileRouteTypes {
     | '/analyses/strategic/indicators'
     | '/analyses/strategic/reports'
     | '/analyses/strategic/scenarios'
+    | '/analyses/context/'
     | '/analyses/strategic/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -433,6 +576,10 @@ export interface FileRouteTypes {
     | '/agents/workflows'
     | '/analyses/$id'
     | '/analyses/new'
+    | '/assets/availability'
+    | '/assets/library'
+    | '/assets/logistics'
+    | '/assets/maintenance'
     | '/defense/library'
     | '/defense/logistics'
     | '/defense/maintenance'
@@ -445,8 +592,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/agents'
     | '/analyses'
+    | '/assets'
     | '/defense'
     | '/dev'
+    | '/analyses/context/assessment'
+    | '/analyses/context/comparison'
+    | '/analyses/context/evidence'
+    | '/analyses/context/findings'
+    | '/analyses/context/indicators'
+    | '/analyses/context/reports'
+    | '/analyses/context/scenarios'
     | '/analyses/strategic/assessment'
     | '/analyses/strategic/comparison'
     | '/analyses/strategic/evidence'
@@ -454,6 +609,7 @@ export interface FileRouteTypes {
     | '/analyses/strategic/indicators'
     | '/analyses/strategic/reports'
     | '/analyses/strategic/scenarios'
+    | '/analyses/context'
     | '/analyses/strategic'
   id:
     | '__root__'
@@ -472,8 +628,13 @@ export interface FileRouteTypes {
     | '/agents/evaluation'
     | '/agents/workflows'
     | '/analyses/$id'
+    | '/analyses/context'
     | '/analyses/new'
     | '/analyses/strategic'
+    | '/assets/availability'
+    | '/assets/library'
+    | '/assets/logistics'
+    | '/assets/maintenance'
     | '/defense/library'
     | '/defense/logistics'
     | '/defense/maintenance'
@@ -486,8 +647,16 @@ export interface FileRouteTypes {
     | '/admin/'
     | '/agents/'
     | '/analyses/'
+    | '/assets/'
     | '/defense/'
     | '/dev/'
+    | '/analyses/context/assessment'
+    | '/analyses/context/comparison'
+    | '/analyses/context/evidence'
+    | '/analyses/context/findings'
+    | '/analyses/context/indicators'
+    | '/analyses/context/reports'
+    | '/analyses/context/scenarios'
     | '/analyses/strategic/assessment'
     | '/analyses/strategic/comparison'
     | '/analyses/strategic/evidence'
@@ -495,6 +664,7 @@ export interface FileRouteTypes {
     | '/analyses/strategic/indicators'
     | '/analyses/strategic/reports'
     | '/analyses/strategic/scenarios'
+    | '/analyses/context/'
     | '/analyses/strategic/'
   fileRoutesById: FileRoutesById
 }
@@ -512,8 +682,13 @@ export interface RootRouteChildren {
   AgentsEvaluationRoute: typeof AgentsEvaluationRoute
   AgentsWorkflowsRoute: typeof AgentsWorkflowsRoute
   AnalysesIdRoute: typeof AnalysesIdRoute
+  AnalysesContextRoute: typeof AnalysesContextRouteWithChildren
   AnalysesNewRoute: typeof AnalysesNewRoute
   AnalysesStrategicRoute: typeof AnalysesStrategicRouteWithChildren
+  AssetsAvailabilityRoute: typeof AssetsAvailabilityRoute
+  AssetsLibraryRoute: typeof AssetsLibraryRoute
+  AssetsLogisticsRoute: typeof AssetsLogisticsRoute
+  AssetsMaintenanceRoute: typeof AssetsMaintenanceRoute
   DefenseLibraryRoute: typeof DefenseLibraryRoute
   DefenseLogisticsRoute: typeof DefenseLogisticsRoute
   DefenseMaintenanceRoute: typeof DefenseMaintenanceRoute
@@ -525,6 +700,7 @@ export interface RootRouteChildren {
   DevTestsRoute: typeof DevTestsRoute
   AgentsIndexRoute: typeof AgentsIndexRoute
   AnalysesIndexRoute: typeof AnalysesIndexRoute
+  AssetsIndexRoute: typeof AssetsIndexRoute
   DefenseIndexRoute: typeof DefenseIndexRoute
   DevIndexRoute: typeof DevIndexRoute
 }
@@ -657,6 +833,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalysesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/context': {
+      id: '/analyses/context'
+      path: '/analyses/context'
+      fullPath: '/analyses/context'
+      preLoaderRoute: typeof AnalysesContextRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/analyses/new': {
       id: '/analyses/new'
       path: '/analyses/new'
@@ -669,6 +852,41 @@ declare module '@tanstack/react-router' {
       path: '/analyses/strategic'
       fullPath: '/analyses/strategic'
       preLoaderRoute: typeof AnalysesStrategicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/': {
+      id: '/assets/'
+      path: '/assets'
+      fullPath: '/assets/'
+      preLoaderRoute: typeof AssetsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/availability': {
+      id: '/assets/availability'
+      path: '/assets/availability'
+      fullPath: '/assets/availability'
+      preLoaderRoute: typeof AssetsAvailabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/library': {
+      id: '/assets/library'
+      path: '/assets/library'
+      fullPath: '/assets/library'
+      preLoaderRoute: typeof AssetsLibraryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/logistics': {
+      id: '/assets/logistics'
+      path: '/assets/logistics'
+      fullPath: '/assets/logistics'
+      preLoaderRoute: typeof AssetsLogisticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assets/maintenance': {
+      id: '/assets/maintenance'
+      path: '/assets/maintenance'
+      fullPath: '/assets/maintenance'
+      preLoaderRoute: typeof AssetsMaintenanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/defense/': {
@@ -748,6 +966,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevTestsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/analyses/context/': {
+      id: '/analyses/context/'
+      path: '/'
+      fullPath: '/analyses/context/'
+      preLoaderRoute: typeof AnalysesContextIndexRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/assessment': {
+      id: '/analyses/context/assessment'
+      path: '/assessment'
+      fullPath: '/analyses/context/assessment'
+      preLoaderRoute: typeof AnalysesContextAssessmentRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/comparison': {
+      id: '/analyses/context/comparison'
+      path: '/comparison'
+      fullPath: '/analyses/context/comparison'
+      preLoaderRoute: typeof AnalysesContextComparisonRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/evidence': {
+      id: '/analyses/context/evidence'
+      path: '/evidence'
+      fullPath: '/analyses/context/evidence'
+      preLoaderRoute: typeof AnalysesContextEvidenceRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/findings': {
+      id: '/analyses/context/findings'
+      path: '/findings'
+      fullPath: '/analyses/context/findings'
+      preLoaderRoute: typeof AnalysesContextFindingsRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/indicators': {
+      id: '/analyses/context/indicators'
+      path: '/indicators'
+      fullPath: '/analyses/context/indicators'
+      preLoaderRoute: typeof AnalysesContextIndicatorsRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/reports': {
+      id: '/analyses/context/reports'
+      path: '/reports'
+      fullPath: '/analyses/context/reports'
+      preLoaderRoute: typeof AnalysesContextReportsRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
+    '/analyses/context/scenarios': {
+      id: '/analyses/context/scenarios'
+      path: '/scenarios'
+      fullPath: '/analyses/context/scenarios'
+      preLoaderRoute: typeof AnalysesContextScenariosRouteImport
+      parentRoute: typeof AnalysesContextRoute
+    }
     '/analyses/strategic/': {
       id: '/analyses/strategic/'
       path: '/'
@@ -821,6 +1095,32 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface AnalysesContextRouteChildren {
+  AnalysesContextAssessmentRoute: typeof AnalysesContextAssessmentRoute
+  AnalysesContextComparisonRoute: typeof AnalysesContextComparisonRoute
+  AnalysesContextEvidenceRoute: typeof AnalysesContextEvidenceRoute
+  AnalysesContextFindingsRoute: typeof AnalysesContextFindingsRoute
+  AnalysesContextIndicatorsRoute: typeof AnalysesContextIndicatorsRoute
+  AnalysesContextReportsRoute: typeof AnalysesContextReportsRoute
+  AnalysesContextScenariosRoute: typeof AnalysesContextScenariosRoute
+  AnalysesContextIndexRoute: typeof AnalysesContextIndexRoute
+}
+
+const AnalysesContextRouteChildren: AnalysesContextRouteChildren = {
+  AnalysesContextAssessmentRoute: AnalysesContextAssessmentRoute,
+  AnalysesContextComparisonRoute: AnalysesContextComparisonRoute,
+  AnalysesContextEvidenceRoute: AnalysesContextEvidenceRoute,
+  AnalysesContextFindingsRoute: AnalysesContextFindingsRoute,
+  AnalysesContextIndicatorsRoute: AnalysesContextIndicatorsRoute,
+  AnalysesContextReportsRoute: AnalysesContextReportsRoute,
+  AnalysesContextScenariosRoute: AnalysesContextScenariosRoute,
+  AnalysesContextIndexRoute: AnalysesContextIndexRoute,
+}
+
+const AnalysesContextRouteWithChildren = AnalysesContextRoute._addFileChildren(
+  AnalysesContextRouteChildren,
+)
+
 interface AnalysesStrategicRouteChildren {
   AnalysesStrategicAssessmentRoute: typeof AnalysesStrategicAssessmentRoute
   AnalysesStrategicComparisonRoute: typeof AnalysesStrategicComparisonRoute
@@ -860,8 +1160,13 @@ const rootRouteChildren: RootRouteChildren = {
   AgentsEvaluationRoute: AgentsEvaluationRoute,
   AgentsWorkflowsRoute: AgentsWorkflowsRoute,
   AnalysesIdRoute: AnalysesIdRoute,
+  AnalysesContextRoute: AnalysesContextRouteWithChildren,
   AnalysesNewRoute: AnalysesNewRoute,
   AnalysesStrategicRoute: AnalysesStrategicRouteWithChildren,
+  AssetsAvailabilityRoute: AssetsAvailabilityRoute,
+  AssetsLibraryRoute: AssetsLibraryRoute,
+  AssetsLogisticsRoute: AssetsLogisticsRoute,
+  AssetsMaintenanceRoute: AssetsMaintenanceRoute,
   DefenseLibraryRoute: DefenseLibraryRoute,
   DefenseLogisticsRoute: DefenseLogisticsRoute,
   DefenseMaintenanceRoute: DefenseMaintenanceRoute,
@@ -873,6 +1178,7 @@ const rootRouteChildren: RootRouteChildren = {
   DevTestsRoute: DevTestsRoute,
   AgentsIndexRoute: AgentsIndexRoute,
   AnalysesIndexRoute: AnalysesIndexRoute,
+  AssetsIndexRoute: AssetsIndexRoute,
   DefenseIndexRoute: DefenseIndexRoute,
   DevIndexRoute: DevIndexRoute,
 }

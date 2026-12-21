@@ -1,0 +1,5 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { StrategicWorkspace } from "@/features/strategic/StrategicWorkspace";
+import { pageHead } from "@/lib/seo";
+export const Route = createFileRoute("/analyses/context/findings")({ head: () => pageHead("Regional Strengths and Constraints", "Evidence-supported findings, regional resilience, qualifying evidence and competing interpretations."), component: Page });
+function Page() { return <StrategicWorkspace section="findings" />; }

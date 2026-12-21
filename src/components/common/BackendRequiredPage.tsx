@@ -25,7 +25,7 @@ export function BackendRequiredPage({ ns, icon, children }: { ns: "comparison" |
       </Card>
       <EmptyState
         icon={icon}
-        title={t(`${ns}.emptyTitle`)}
+        title={t(isApiConfigured() ? `${ns}.emptyTitle` : "backend.notConnectedTitle")}
         description={`${t(`${ns}.emptyText`)} ${isApiConfigured() ? "" : t("backendPages.notConnected")}`}
         action={
           <Button asChild variant="outline">

@@ -61,14 +61,14 @@ export const en = {
     reviewed: "Reviewed",
   },
   backend: {
-    not_configured: "Backend not configured",
+    not_configured: "Demo workspace",
     checking: "Checking backend…",
     auth: "Backend reachable — sign-in required",
     unavailable: "Backend unavailable",
     connected: "Backend connected",
     tooltip: "Connection to the FastAPI analysis service (VITE_API_BASE_URL).",
-    notConnectedTitle: "Backend not connected",
-    notConnectedText: "This data comes from the analysis service, which is not connected yet. No records are shown and no results are simulated.",
+    notConnectedTitle: "Demo workspace",
+    notConnectedText: "This demo presents the workflow and interface; no results are simulated. Live analysis data is not connected yet and requires connection in the production deployment.",
   },
   errors: {
     not_configured: "No backend is configured. Set VITE_API_BASE_URL to connect the analysis service.",
@@ -90,7 +90,7 @@ export const en = {
   },
   overview: {
     artworkNote: "Illustrative AI-generated concept art — not a real photograph or official image.",
-    tagline: "Deeper analysis · Smarter decisions · A safer future",
+    tagline: "Deeper analysis · Smarter decisions · A clearer future",
     eyebrow: "Decision support workspace",
     heading: "Structure planning decisions you can explain and justify.",
     intro: "Define the problem, organise evidence, compare alternatives against weighted criteria, examine risk, and submit the result for human review. The platform supports analysts — it does not make decisions.",
@@ -100,7 +100,7 @@ export const en = {
     drafts: "Drafts",
     processing: "Processing",
     awaiting: "Awaiting review",
-    statsNoBackend: "Statistics show “—” because no backend is connected. Nothing is estimated.",
+    statsNoBackend: "Demo workspace: live statistics are not connected yet, so values show “—”. No values are estimated or simulated.",
     statsFailed: "Statistics show “—” because data could not be loaded. Nothing is estimated.",
     recent: "Recent analyses",
     recentDesc: "Latest records from the analysis service.",
@@ -193,10 +193,10 @@ export const en = {
     missingInfo: "Missing or incomplete information",
     submit: "Submit for analysis",
     submitting: "Submitting…",
-    notConnectedTitle: "Backend not connected",
+    notConnectedTitle: "Demo workspace",
     notConnectedText: "Your inputs are complete, but there is no analysis service to submit them to. Nothing was saved and no analysis was run.",
     submitFailed: "Submission failed",
-    noBackendTitle: "No backend configured",
+    noBackendTitle: "Demo workspace",
     noBackendText: "Submission requires the analysis service. Your draft is held only in this browser tab.",
     problem: {
       title: "Analysis title",
@@ -317,7 +317,7 @@ export const en = {
   },
   backendPages: {
     planned: "Planned fields",
-    notConnected: "The analysis service is not connected, so no records exist yet.",
+    notConnected: "This demo presents the workflow and interface; no results are simulated. Live analysis data is not connected yet and requires connection in the production deployment.",
   },
   comparison: {
     title: "Alternatives comparison",

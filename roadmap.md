@@ -24,3 +24,10 @@ Final alignment verification: all 14 tests passed; latest build OK; browser veri
 - [x] Verify TypeScript, tests, bilingual browser views and remaining visible terminology; summarize changed files.
 
 Civilian verification: 14 tests passed; build OK; browser checked home, five asset pages, context assessment, wizard and Arabic RTL. Eight illustrative civilian images replace active military imagery. Six visible category labels use the five existing contract values (heavy machinery / vehicle fleets share ground_vehicle). Final dictionary-value search found only the explicitly requested “AI Decision Intelligence Platform” subtitle; technical defense/readiness identifiers and the proposed API contract remain unchanged. No deployment performed.
+
+# Final civilian polish
+- [x] Move civilian pages to /assets and /analyses/context, update links, preserve old-path redirects.
+- [x] Mirror demo wording and clearer-future tagline in Arabic and English without implying live results.
+- [x] Verify navigation, redirects, bilingual presentation, tests and TypeScript.
+
+Final polish verification: 27 tests passed; browser exercised all 13 visible navigation links, eight context tabs, 13 legacy redirects, bilingual demo messages and clearer-future tagline. Latest typecheck build OK. API contract remains unchanged: its admin documentation still shows the proposed /api/v1/defense-systems identifier. Browser logged a hydration warning limited to caret-color styles on inputs after its screenshot; no page exceptions occurred. No publish performed.

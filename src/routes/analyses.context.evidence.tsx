@@ -1,0 +1,5 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { StrategicWorkspace } from "@/features/strategic/StrategicWorkspace";
+import { pageHead } from "@/lib/seo";
+export const Route = createFileRoute("/analyses/context/evidence")({ head: () => pageHead("Context Evidence and Sources", "Manual public-source registration, provenance, source reliability, contradictions and recency checks."), component: Page });
+function Page() { return <StrategicWorkspace section="evidence" />; }

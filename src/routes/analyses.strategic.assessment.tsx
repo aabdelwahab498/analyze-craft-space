@@ -1,5 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { StrategicWorkspace } from "@/features/strategic/StrategicWorkspace";
-import { pageHead } from "@/lib/seo";
-export const Route = createFileRoute("/analyses/strategic/assessment")({ head: () => pageHead("Regional Profile", "Define planning questions, regional scope, public indicator categories and assessment languages."), component: Page });
-function Page() { return <StrategicWorkspace section="assessment" />; }
+import { createFileRoute, redirect } from "@tanstack/react-router";
+export const Route = createFileRoute("/analyses/strategic/assessment")({
+  beforeLoad: () => { throw redirect({ to: "/analyses/context/assessment", statusCode: 301 }); },
+});

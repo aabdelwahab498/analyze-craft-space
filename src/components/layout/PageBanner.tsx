@@ -45,11 +45,11 @@ const PAGE_BANNERS: Record<string, string> = {
   "/evidence": evidence,
   "/reports": reports,
   "/risks": risks,
-  "/defense": defense,
-  "/defense/readiness": readiness,
-  "/defense/maintenance": maintenance,
-  "/defense/logistics": logistics,
-  "/defense/library": library,
+  "/assets": defense,
+  "/assets/availability": readiness,
+  "/assets/maintenance": maintenance,
+  "/assets/logistics": logistics,
+  "/assets/library": library,
   "/agents": ai,
   "/agents/activity": agentsActivity,
   "/agents/evaluation": agentsEvaluation,
@@ -68,10 +68,10 @@ const PAGE_BANNERS: Record<string, string> = {
 };
 
 function pick(path: string): string | null {
-  if (path.startsWith("/analyses/strategic")) return strategic;
+  if (path.startsWith("/analyses/context")) return strategic;
   if (path === "/" || path === "/admin-login") return null;
   if (PAGE_BANNERS[path]) return PAGE_BANNERS[path];
-  if (path.startsWith("/defense")) return defense;
+  if (path.startsWith("/assets")) return defense;
   if (path.startsWith("/agents")) return ai;
   if (path.startsWith("/dev")) return dev;
   if (path.startsWith("/admin")) return admin;

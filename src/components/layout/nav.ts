@@ -62,11 +62,11 @@ export const NAV_GROUPS = [
     label: "navGroups.defense",
     roles: "all",
     items: [
-      { to: "/defense", label: "navx.defense", icon: LandPlot },
-      { to: "/defense/readiness", label: "navx.readiness", icon: Gauge },
-      { to: "/defense/maintenance", label: "navx.maintenance", icon: Wrench },
-      { to: "/defense/logistics", label: "navx.logistics", icon: Truck },
-      { to: "/defense/library", label: "navx.defenseLibrary", icon: BookMarked },
+      { to: "/assets", label: "navx.defense", icon: LandPlot },
+      { to: "/assets/availability", label: "navx.readiness", icon: Gauge },
+      { to: "/assets/maintenance", label: "navx.maintenance", icon: Wrench },
+      { to: "/assets/logistics", label: "navx.logistics", icon: Truck },
+      { to: "/assets/library", label: "navx.defenseLibrary", icon: BookMarked },
     ],
   },
   {
@@ -118,7 +118,7 @@ export function visibleGroups(role: UserRole | null): readonly Group[] {
 }
 
 export function titleKeyForPath(pathname: string): TKey {
-  if (pathname.startsWith("/analyses/strategic")) return "strategic.title";
+  if (pathname.startsWith("/analyses/context")) return "strategic.title";
   if (/^\/analyses\/(?!new$)[^/]+$/.test(pathname)) return "nav.analysisDetails";
   return ALL_NAV_ITEMS.find((i) => i.to === pathname)?.label ?? "nav.overview";
 }
