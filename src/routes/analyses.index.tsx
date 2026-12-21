@@ -12,9 +12,9 @@ import { useI18n } from "@/i18n";
 export const Route = createFileRoute("/analyses/")({
   head: () => ({
     meta: [
-      { title: "My Analyses — AI Decision Intelligence Platform" },
+      { title: "My Analyses — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "All decision analyses with status, author, and review state." },
-      { property: "og:title", content: "My Analyses — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "My Analyses — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "All decision analyses with status, author, and review state." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

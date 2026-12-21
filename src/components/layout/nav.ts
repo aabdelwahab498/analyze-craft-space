@@ -23,7 +23,7 @@ import {
   Bot,
   ScrollText,
   BookMarked,
-  Radar,
+  LandPlot,
   Layers,
   ShieldCheck,
 } from "lucide-react";
@@ -62,7 +62,7 @@ export const NAV_GROUPS = [
     label: "navGroups.defense",
     roles: "all",
     items: [
-      { to: "/defense", label: "navx.defense", icon: Radar },
+      { to: "/defense", label: "navx.defense", icon: LandPlot },
       { to: "/defense/readiness", label: "navx.readiness", icon: Gauge },
       { to: "/defense/maintenance", label: "navx.maintenance", icon: Wrench },
       { to: "/defense/logistics", label: "navx.logistics", icon: Truck },

@@ -7,9 +7,9 @@ import { useI18n } from "@/i18n";
 export const Route = createFileRoute("/methodology")({
   head: () => ({
     meta: [
-      { title: "Research Methodology — AI Decision Intelligence Platform" },
+      { title: "Research Methodology — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "The eight-stage explainable decision-support methodology, from problem definition to human review." },
-      { property: "og:title", content: "Research Methodology — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "Research Methodology — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "The eight-stage explainable decision-support methodology, from problem definition to human review." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

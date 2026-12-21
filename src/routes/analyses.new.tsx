@@ -5,9 +5,9 @@ import { NewAnalysisWizard } from "@/features/analysis-wizard/NewAnalysisWizard"
 export const Route = createFileRoute("/analyses/new")({
   head: () => ({
     meta: [
-      { title: "New Analysis — AI Decision Intelligence Platform" },
+      { title: "New Analysis — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "Define a problem, evidence, alternatives, and weighted criteria for a new decision analysis." },
-      { property: "og:title", content: "New Analysis — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "New Analysis — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "Define a problem, evidence, alternatives, and weighted criteria for a new decision analysis." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

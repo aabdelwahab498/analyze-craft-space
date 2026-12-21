@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { GitCompareArrows, Radar, ShieldOff } from "lucide-react";
+import { GitCompareArrows, LandPlot, Info } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import type { DataClassification, DefenseCategory, DefenseEvalStatus } from "@/types/platform";
 
 export const Route = createFileRoute("/defense/")({
-  head: () => pageHead("Defense Systems Analysis", "Non-operational, evidence-based analysis of equipment capability, reliability, readiness, and lifecycle cost."),
+  head: () => pageHead("Asset Systems Analysis", "Civilian evidence-based analysis of asset capability, reliability, availability, and lifecycle cost."),
   component: DefenseSystems,
 });
 
@@ -31,7 +31,7 @@ export const CLASS_STYLE: Record<DataClassification, string> = {
 };
 
 function DefenseSystems() {
-  const { t, formatDate } = useI18n();
+  const { t, dict, formatDate } = useI18n();
   const q = useQuery(platformQueries.defenseSystems());
   const [cat, setCat] = useState("all");
   const [status, setStatus] = useState("all");
@@ -63,8 +63,12 @@ function DefenseSystems() {
         }
       />
       <div className="flex items-start gap-3 rounded-md border border-destructive/30 bg-destructive/5 p-3 text-xs">
-        <ShieldOff className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
+        <Info className="mt-0.5 h-4 w-4 shrink-0 text-destructive" aria-hidden />
         <p>{t("defense.scope")}</p>
+      </div>
+
+      <div className="flex flex-wrap gap-2">
+        {dict.defense.categoryLabels.map((label) => <span key={label} className="rounded-sm border bg-muted/50 px-2 py-1 text-xs text-muted-foreground">{label}</span>)}
       </div>
 
       <Card>
@@ -106,7 +110,7 @@ function DefenseSystems() {
       ) : q.isPending ? (
         <LoadingState />
       ) : items.length === 0 ? (
-        <EmptyState icon={Radar} title={t("defense.emptyTitle")} description={t("defense.emptyText")} className="bg-tech-grid" />
+        <EmptyState icon={LandPlot} title={t("defense.emptyTitle")} description={t("defense.emptyText")} className="bg-tech-grid" />
       ) : filtered.length === 0 ? (
         <p className="py-8 text-center text-sm text-muted-foreground">{t("defense.noMatch")}</p>
       ) : (

@@ -7,14 +7,14 @@ import { ApiErrorState, EmptyState, LoadingState, StatusBadge } from "@/componen
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
 import { useI18n } from "@/i18n";
-import heroArt from "@/assets/hero-platform.png.asset.json";
+import heroArt from "@/assets/qararak-land.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Overview — AI Decision Intelligence Platform" },
+      { title: "Overview — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "Dashboard for explainable, evidence-based decision analyses and their review status." },
-      { property: "og:title", content: "Overview — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "Overview — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "Dashboard for explainable, evidence-based decision analyses and their review status." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -49,8 +49,9 @@ function Overview() {
         <img
           src={heroArt.url}
           alt=""
-          width={1668}
-          height={936}
+          width={1792}
+          height={1008}
+          fetchPriority="high"
           className="block h-auto w-full"
         />
       </section>

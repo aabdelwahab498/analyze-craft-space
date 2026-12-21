@@ -11,9 +11,9 @@ import { CONTENT_LANGUAGES, UI_LOCALES } from "@/i18n/config";
 export const Route = createFileRoute("/settings")({
   head: () => ({
     meta: [
-      { title: "Settings — AI Decision Intelligence Platform" },
+      { title: "Settings — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "Profile, appearance, language, and backend connection settings." },
-      { property: "og:title", content: "Settings — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "Settings — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "Profile, appearance, language, and backend connection settings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

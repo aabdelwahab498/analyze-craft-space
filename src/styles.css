@@ -170,11 +170,11 @@
   box-shadow: inset -3px 0 0 var(--sidebar-primary);
 }
 
-/* Restrained Egyptian flag rule — thin tri-band highlight only. */
+/* Civilian land-planning brand accent. */
 @utility flag-rule {
   height: 3px;
   flex-shrink: 0;
-  background: linear-gradient(to bottom, var(--flag-red) 0 33.3%, var(--flag-white) 33.3% 66.6%, var(--flag-black) 66.6% 100%);
+  background: linear-gradient(to right, var(--primary), var(--gold));
 }
 
 /* Subtle topographic contour lines (abstract, decorative). */

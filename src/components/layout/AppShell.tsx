@@ -2,7 +2,7 @@ import { PageBanner } from "./PageBanner";
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Moon, Sun } from "lucide-react";
-import logoMark from "@/assets/logo-concept-a.png";
+
 import {
   Sidebar,
   SidebarContent,
@@ -48,10 +48,10 @@ function AppSidebar() {
       <SidebarHeader>
         <Link to="/" className="flex items-center gap-2 px-2 py-2">
           <img
-            src={logoMark}
+            src="/favicon.svg"
             alt=""
-            width={1024}
-            height={1024}
+            width={64}
+            height={64}
             className="h-10 w-10 shrink-0 object-contain"
           />
           <div className="leading-tight group-data-[collapsible=icon]:hidden">
@@ -109,7 +109,7 @@ function TopBar() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" aria-label={t("common.profileMenu")} className="rounded-full">
               <img
-                src="/apple-touch-icon.png"
+                src="/favicon.svg"
                 alt=""
                 width={24}
                 height={24}

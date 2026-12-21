@@ -5,8 +5,8 @@ import { enSources } from "./en.sources";
 /** English (source) dictionary. Every other locale must match this shape. */
 export const en = {
   common: {
-    appName: "AI Decision",
-    appSub: "Intelligence Platform",
+    appName: "Qararak",
+    appSub: "AI Decision Intelligence Platform",
     workspace: "Workspace",
     footerNote: "Decision support only. Human review is required for every recommendation.",
     toggleNav: "Toggle navigation",
@@ -81,10 +81,10 @@ export const en = {
     unknown: "Something went wrong while loading data.",
   },
   categories: {
-    equipment_readiness: "Equipment readiness & predictive maintenance",
+    equipment_readiness: "Asset condition & predictive maintenance",
     logistics: "Logistics & resource allocation",
     reliability_risk: "Reliability & operational risk",
-    strategic_planning: "Strategic planning (high-level alternatives)",
+    strategic_planning: "Long-term planning & alternatives",
     evidence_analysis: "Evidence-based analysis & documentation",
     general: "General decision support",
   },
@@ -92,7 +92,7 @@ export const en = {
     artworkNote: "Illustrative AI-generated concept art — not a real photograph or official image.",
     tagline: "Deeper analysis · Smarter decisions · A safer future",
     eyebrow: "Decision support workspace",
-    heading: "Structure decisions you can explain and defend.",
+    heading: "Structure planning decisions you can explain and justify.",
     intro: "Define the problem, organise evidence, compare alternatives against weighted criteria, examine risk, and submit the result for human review. The platform supports analysts — it does not make decisions.",
     cta: "Create new analysis",
     statsLabel: "Summary statistics",
@@ -211,7 +211,7 @@ export const en = {
       constraintsPh: "Budget, schedule, regulatory, capacity…",
       horizon: "Time horizon",
       horizonHint: "Where applicable, e.g. “12 months”.",
-      scope: "Scope: non-operational decision support only. Weapon control, target selection, attack planning, and autonomous use-of-force workflows are out of scope.",
+      scope: "Scope: civilian decision support for land, site, and logistics planning. Operational control of vehicles, machinery, or infrastructure is out of scope.",
     },
     lang: {
       section: "Languages",

@@ -17,8 +17,8 @@ export const ARCH_LAYERS: { key: "frontend" | "backend" | "engine" | "orchestrat
 ];
 
 export const COMPONENT_INVENTORY: { area: string; status: ImplStatus }[] = [
-  { area: "Strategic assessment: session working forms, evidence quality and report preview", status: "implemented_frontend" },
-  { area: "Strategic persistence, AI, retrieval, approval and durable audit", status: "planned" },
+  { area: "Context assessment: session working forms, evidence quality and report preview", status: "implemented_frontend" },
+  { area: "Context persistence, AI, retrieval, approval and durable audit", status: "planned" },
   { area: "App shell, grouped navigation, themes", status: "implemented_frontend" },
   { area: "i18n (en/ar), RTL/LTR", status: "implemented_frontend" },
   { area: "New Analysis wizard + validation", status: "implemented_frontend" },
@@ -36,8 +36,8 @@ export const RELEASES: DevelopmentRelease[] = [
     version: "0.3.0",
     date: "2026-10-12",
     items: {
-      en: ["Defense-research visual identity (olive, sand, charcoal)", "Grouped navigation: Defense Research, AI Management, Development, Administration", "Defense Systems Analysis with filters and data classification", "Agent registry form, workflow design workspace, admin and development pages"],
-      ar: ["هوية بصرية للبحوث الدفاعية (زيتوني، رملي، فحمي)", "قائمة مُجمّعة: البحوث الدفاعية، إدارة الذكاء الاصطناعي، التطوير، الإدارة", "تحليل المنظومات الدفاعية مع عوامل التصفية وتصنيف البيانات", "نموذج سجل الوكلاء ومساحة تصميم مسارات العمل وصفحات الإدارة والتطوير"],
+      en: ["Survey/earth-planning visual identity (olive, sand, charcoal)", "Grouped navigation: Assets & Site Operations, AI Management, Development, Administration", "Asset & Equipment Analysis with filters and data classification", "Agent registry form, workflow design workspace, admin and development pages"],
+      ar: ["هوية بصرية للمساحة وتخطيط الأراضي (زيتوني، رملي، فحمي)", "قائمة مُجمّعة: الأصول وعمليات المواقع، إدارة الذكاء الاصطناعي، التطوير، الإدارة", "تحليل الأصول والمعدات مع عوامل التصفية وتصنيف البيانات", "نموذج سجل الوكلاء ومساحة تصميم مسارات العمل وصفحات الإدارة والتطوير"],
     },
   },
   {

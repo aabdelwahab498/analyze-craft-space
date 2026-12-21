@@ -1,5 +1,5 @@
 export function pageHead(title: string, description: string) {
-  const full = `${title} — AI Decision Intelligence Platform`;
+  const full = `${title} — Qararak | AI Decision Intelligence Platform`;
   return {
     meta: [
       { title: full },

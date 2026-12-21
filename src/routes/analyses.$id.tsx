@@ -12,9 +12,9 @@ import type { Analysis, SectionStatus } from "@/types/domain";
 export const Route = createFileRoute("/analyses/$id")({
   head: () => ({
     meta: [
-      { title: "Analysis Details — AI Decision Intelligence Platform" },
+      { title: "Analysis Details — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "Structured analysis workspace: evidence, alternatives, results, risk, sensitivity, and human review." },
-      { property: "og:title", content: "Analysis Details — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "Analysis Details — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "Structured analysis workspace with explainable results and human review." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

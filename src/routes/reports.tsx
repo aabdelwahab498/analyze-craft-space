@@ -15,9 +15,9 @@ import { FileSearch } from "lucide-react";
 export const Route = createFileRoute("/reports")({
   head: () => ({
     meta: [
-      { title: "Reports — AI Decision Intelligence Platform" },
+      { title: "Reports — Qararak | AI Decision Intelligence Platform" },
       { name: "description", content: "Report layout separating calculated results, AI explanations, translations, assumptions, and human decisions." },
-      { property: "og:title", content: "Reports — AI Decision Intelligence Platform" },
+      { property: "og:title", content: "Reports — Qararak | AI Decision Intelligence Platform" },
       { property: "og:description", content: "Report layout separating calculated results, AI explanations, translations, assumptions, and human decisions." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,34 +1,42 @@
 import { useRouterState } from "@tanstack/react-router";
-import main from "@/assets/banner-main.jpg";
-import analysesNew from "@/assets/banner-analyses-new.jpg";
-import methodology from "@/assets/banner-methodology.jpg";
-import comparison from "@/assets/banner-comparison.jpg";
-import evidence from "@/assets/banner-evidence.jpg";
-import reports from "@/assets/banner-reports.jpg";
-import risks from "@/assets/banner-risks.jpg";
-import defense from "@/assets/banner-defense.jpg";
-import readiness from "@/assets/banner-readiness.jpg";
-import maintenance from "@/assets/banner-maintenance.jpg";
-import logistics from "@/assets/banner-logistics.jpg";
-import library from "@/assets/banner-library.jpg";
-import ai from "@/assets/banner-ai.jpg";
-import agentsActivity from "@/assets/banner-agents-activity.jpg";
-import agentsEvaluation from "@/assets/banner-agents-evaluation.jpg";
-import workflows from "@/assets/banner-workflows.jpg";
-import dev from "@/assets/banner-dev.jpg";
-import devApi from "@/assets/banner-dev-api.jpg";
-import devData from "@/assets/banner-dev-data.jpg";
-import devArchitecture from "@/assets/banner-dev-architecture.jpg";
-import devIntegrations from "@/assets/banner-dev-integrations.jpg";
-import devReleases from "@/assets/banner-dev-releases.jpg";
-import devTests from "@/assets/banner-dev-tests.jpg";
-import settings from "@/assets/banner-settings.jpg";
-import admin from "@/assets/banner-admin.jpg";
-import adminAudit from "@/assets/banner-admin-audit.jpg";
-import adminUsers from "@/assets/banner-admin-users.jpg";
-import strategic from "@/assets/banner-strategic.jpg";
+import mainAsset from "@/assets/land-planners.jpg.asset.json";
+import assetYard from "@/assets/asset-yard.jpg.asset.json";
+import assetMonitoring from "@/assets/asset-monitoring.jpg.asset.json";
+import fleetWorkshop from "@/assets/fleet-workshop.jpg.asset.json";
+import commercialLogistics from "@/assets/commercial-logistics.jpg.asset.json";
+import researchAsset from "@/assets/planning-research.jpg.asset.json";
+import technologyAsset from "@/assets/planning-technology.jpg.asset.json";
 
-/** Unique banner per page; falls back to the section banner for unknown sub-routes. */
+const main = mainAsset.url;
+const analysesNew = researchAsset.url;
+const methodology = researchAsset.url;
+const comparison = researchAsset.url;
+const evidence = researchAsset.url;
+const reports = researchAsset.url;
+const risks = technologyAsset.url;
+const defense = assetYard.url;
+const readiness = assetMonitoring.url;
+const maintenance = fleetWorkshop.url;
+const logistics = commercialLogistics.url;
+const library = researchAsset.url;
+const ai = technologyAsset.url;
+const agentsActivity = technologyAsset.url;
+const agentsEvaluation = technologyAsset.url;
+const workflows = technologyAsset.url;
+const dev = technologyAsset.url;
+const devApi = technologyAsset.url;
+const devData = technologyAsset.url;
+const devArchitecture = technologyAsset.url;
+const devIntegrations = technologyAsset.url;
+const devReleases = researchAsset.url;
+const devTests = technologyAsset.url;
+const settings = technologyAsset.url;
+const admin = technologyAsset.url;
+const adminAudit = researchAsset.url;
+const adminUsers = technologyAsset.url;
+const strategic = mainAsset.url;
+
+/** Civilian banner per page; falls back to the section banner for unknown sub-routes. */
 const PAGE_BANNERS: Record<string, string> = {
   "/analyses": main,
   "/analyses/new": analysesNew,
@@ -77,7 +85,7 @@ export function PageBanner() {
   if (!src) return null;
   return (
     <div className="mb-6 overflow-hidden rounded-xl border border-primary/30 shadow-lg">
-      <img src={src} alt="" aria-hidden width={1920} height={640} loading="lazy" className="h-32 w-full object-cover sm:h-44 lg:h-56" />
+      <img src={src} alt="" aria-hidden width={2160} height={720} fetchPriority="high" className="h-32 w-full object-cover sm:h-44 lg:h-56" />
     </div>
   );
 }
