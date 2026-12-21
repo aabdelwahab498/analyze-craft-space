@@ -7,7 +7,7 @@ import { ApiErrorState, EmptyState, LoadingState, StatusBadge } from "@/componen
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
 import { useI18n } from "@/i18n";
-import heroArt from "@/assets/qararak-land.jpg.asset.json";
+import heroArt from "@/assets/qararak-decision-team.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
