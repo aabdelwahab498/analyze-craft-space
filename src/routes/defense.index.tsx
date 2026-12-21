@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import type { DataClassification, DefenseCategory, DefenseEvalStatus } from "@/types/platform";
 
 export const Route = createFileRoute("/defense/")({
-  head: () => pageHead("Asset Systems Analysis", "Civilian evidence-based analysis of asset capability, reliability, availability, and lifecycle cost."),
+  head: () => pageHead("Asset & Equipment Analysis", "Civilian evidence-based analysis of asset capability, reliability, availability, and lifecycle cost."),
   component: DefenseSystems,
 });
 

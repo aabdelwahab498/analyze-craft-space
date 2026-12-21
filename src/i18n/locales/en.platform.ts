@@ -33,8 +33,8 @@ export const enPlatform = {
   },
   sections: {
     readiness: section("Asset availability & condition", "Availability and condition indicators for documented assets, based only on verified data.", "No availability data", "Availability indicators appear once verified data is supplied by the backend.", ["Asset", "Availability", "Condition status", "Data source", "Data confidence", "Last updated", "Known gaps"]),
-    maintenance: section("Maintenance and reliability", "Maintainability, reliability indicators, and maintenance planning where reliable data exists.", "No maintenance records", "Reliability indicators are shown only when backed by documented evidence.", ["System", "Reliability indicator", "Maintainability", "Planned maintenance", "Evidence", "Verification status"]),
-    logistics: section("Logistics and resources", "Spare-parts availability, lifecycle cost, and resource requirements at a high level.", "No logistics data", "Logistics and resource data will appear once supplied by the backend.", ["System", "Spare-parts availability", "Lifecycle cost", "Resource requirements", "Source", "Confidence"]),
+    maintenance: section("Maintenance and reliability", "Maintainability, reliability indicators, and maintenance planning where reliable data exists.", "No maintenance records", "Reliability indicators are shown only when backed by documented evidence.", ["Asset", "Reliability indicator", "Maintainability", "Planned maintenance", "Evidence", "Verification status"]),
+    logistics: section("Logistics and resources", "Spare-parts availability, lifecycle cost, and resource requirements at a high level.", "No logistics data", "Logistics and resource data will appear once supplied by the backend.", ["Asset", "Spare-parts availability", "Lifecycle cost", "Resource requirements", "Source", "Confidence"]),
     defenseLibrary: section("Research library", "Publicly documented sources supporting civilian asset and site research, with full provenance.", "No sources stored", "Sources are never invented. They will appear here once added and stored by the backend.", ["Title", "Publisher", "Publication date", "URL", "Language", "Verification status", "Linked assets"]),
     agentActivity: section("Agent activity", "Execution history and traces supplied by the agent orchestration backend.", "No agent activity", "No agent has been executed. Activity is never simulated.", ["Agent", "Version", "Started", "Duration", "Result", "Trace", "Triggered by"]),
     agentEvaluation: section("Evaluation and testing", "Evaluation runs against predefined, non-operational test cases.", "No evaluation results", "Evaluation results appear only when produced by a real evaluation run.", ["Agent", "Version", "Test suite", "Cases passed", "Cases failed", "Run date", "Reviewer"]),
@@ -50,7 +50,7 @@ export const enPlatform = {
     ai: "AI-generated summary",
   },
   defense: {
-    title: "Asset systems analysis",
+    title: "Asset & Equipment Analysis",
     description: "High-level, research-oriented analysis of asset capability, reliability, availability, lifecycle cost, logistics, and risk — using documented evidence only.",
     scope: "Planning-support scope. This workspace supports civilian land, asset, and logistics planning; it does not replace licensed engineering, surveying, or safety certification.",
     filters: "Filters",

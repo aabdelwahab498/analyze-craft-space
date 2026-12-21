@@ -15,6 +15,10 @@ Comparison verification: eight targeted tests passed; browser read TXT, PDF and 
 Verification: seven targeted tests passed; browser confirmed definition and evidence remain available across workspace tabs, source citation appears in the report, saving explicitly reports unavailable, Arabic uses RTL, and no page errors occurred. Latest harness build passed. Drafts remain in memory only and are lost on refresh or leaving the strategic workspace; backend storage, source retrieval, AI, approval and PDF export are not implemented.
 
 # Civilian conversion
+- [x] Re-audit all eight requested conversion items; align asset page title and maintenance/logistics asset columns in Arabic and English.
+- [x] Recheck bilingual pages, civilian banners, TypeScript and remaining terminology after the final copy alignment.
+
+Final alignment verification: all 14 tests passed; latest build OK; browser verified six affected pages in English and Arabic with civilian banners and no page errors. Dictionary-value and release-note search matched only the approved AI Decision Intelligence Platform subtitle. Existing API documentation still displays /api/v1/defense-systems and List DefenseSystem profiles; contract unchanged as requested.
 - [x] Convert bilingual navigation, asset and context assessment copy, scope, wizard and release notes without changing contracts or logic.
 - [x] Apply Qararak branding and civilian imagery to home and affected page banners.
 - [x] Verify TypeScript, tests, bilingual browser views and remaining visible terminology; summarize changed files.
