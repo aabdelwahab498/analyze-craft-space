@@ -31,3 +31,10 @@ Civilian verification: 14 tests passed; build OK; browser checked home, five ass
 - [x] Verify navigation, redirects, bilingual presentation, tests and TypeScript.
 
 Final polish verification: 27 tests passed; browser exercised all 13 visible navigation links, eight context tabs, 13 legacy redirects, bilingual demo messages and clearer-future tagline. Latest typecheck build OK. API contract remains unchanged: its admin documentation still shows the proposed /api/v1/defense-systems identifier. Browser logged a hydration warning limited to caret-color styles on inputs after its screenshot; no page exceptions occurred. No publish performed.
+
+# Live backend wiring
+- [x] Point the API client at the live Qararak service with a coded fallback URL.
+- [x] Show live analyses, ranking, risks, evidence, reports, agents and assets; calm inline error with Retry.
+- [x] Verify in browser, tests, typecheck and production bundle.
+
+Live wiring verification: 29 tests passed; typecheck build OK; browser loaded live data on home, analysis detail, comparison, risks, evidence, reports, agents and assets with no demo label, and an unreachable service showed the inline message with a working Retry. Production build contains the live service host. The service has no GET for alternatives, evaluation or workflows and no /api/v1/assets (assets come from /api/v1/defense-systems); creating an analysis against the live service was not exercised. The service only accepts browser calls from the published and preview addresses.

@@ -21,3 +21,5 @@
 - Admin area (/admin/*) is gated by a shared username + password checked server-side in `src/lib/admin-gate.functions.ts` (ADMIN_USERNAME + ADMIN_PASSWORD + encrypted SESSION_SECRET cookie) — keeps the password out of the browser; it is a gate, not per-user auth.
 - Strategic workspaces share session-only state in their parent route; no browser persistence or unverified HTTP execution is used — prevents false saved, approved, or AI-produced assessments before FastAPI verification.
 - Comparison source attachments are in-memory only; PDF/Word extraction and explicit Arabic/English OCR run via lazy browser imports, never SSR or AI calls — keeps documents local and does not imply verified evidence or durable storage.
+- API base URL is `import.meta.env.VITE_QARARAK_API_URL || <live URL>` in `src/lib/api/client.ts` (`||`, so an empty variable still falls back) — the published bundle must always reach the live service.
+- Live read views (ranking, risks, evidence, report) live in `src/features/live/` and render only what the service returns; a failed call shows the inline `ApiErrorState` with Retry, never a full-page error.

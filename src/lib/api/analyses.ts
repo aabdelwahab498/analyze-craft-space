@@ -1,6 +1,7 @@
 /**
- * Typed API functions for the PROPOSED analysis endpoints.
- * These contracts are not confirmed — adjust request/response types here only.
+ * Typed API functions for the analysis endpoints of the live Qararak service.
+ * Alternatives and evaluation results arrive inside the analysis itself
+ * (the service has no separate GET for them). Adjust request/response types here only.
  * Wire format uses snake_case for multilingual fields (input_language, etc.).
  */
 import { queryOptions } from "@tanstack/react-query";
@@ -80,6 +81,13 @@ export const analysesQueries = {
     queryOptions({
       queryKey: ["analyses", "detail", id],
       queryFn: () => analysesApi.get(id),
+      enabled: isApiConfigured(),
+      retry: 1,
+    }),
+  report: (id: string, reportLanguage?: LanguageCode) =>
+    queryOptions({
+      queryKey: ["analyses", "report", id, reportLanguage ?? null],
+      queryFn: () => analysesApi.report(id, reportLanguage),
       enabled: isApiConfigured(),
       retry: 1,
     }),

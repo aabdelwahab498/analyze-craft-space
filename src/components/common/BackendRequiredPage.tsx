@@ -3,11 +3,11 @@ import type { LucideIcon } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { EmptyState, PageHeader } from "./ui-states";
-import { isApiConfigured } from "@/lib/api/client";
+import { PageHeader } from "./ui-states";
+import { LiveWorkspace } from "@/features/live/LiveViews";
 import { useI18n } from "@/i18n";
 
-/** Shared scaffold for workspaces whose data comes only from the backend. */
+/** Shared scaffold for workspaces whose data comes only from the live service. */
 export function BackendRequiredPage({ ns, icon, children }: { ns: "comparison" | "risks" | "evidenceLib"; icon: LucideIcon; children?: ReactNode }) {
   const { t, dict } = useI18n();
   return (
@@ -23,11 +23,10 @@ export function BackendRequiredPage({ ns, icon, children }: { ns: "comparison" |
           ))}
         </CardContent>
       </Card>
-      <EmptyState
+      <LiveWorkspace
+        ns={ns}
         icon={icon}
-        title={t(isApiConfigured() ? `${ns}.emptyTitle` : "backend.notConnectedTitle")}
-        description={`${t(`${ns}.emptyText`)} ${isApiConfigured() ? "" : t("backendPages.notConnected")}`}
-        action={
+        emptyAction={
           <Button asChild variant="outline">
             <Link to="/analyses/new">{t("common.startAnalysis")}</Link>
           </Button>

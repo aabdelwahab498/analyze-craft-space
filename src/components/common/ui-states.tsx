@@ -62,9 +62,9 @@ export function ApiErrorState({ error, onRetry, className }: { error: unknown; o
     return <EmptyState className={className} icon={PlugZap} title={t("backend.notConnectedTitle")} description={t("backend.notConnectedText")} />;
   }
   return (
-    <div role="alert" className={cn("flex flex-col items-center gap-3 rounded-lg border border-destructive/30 bg-destructive/5 px-6 py-10 text-center", className)}>
-      {apiErr?.kind === "network" ? <CloudOff className="h-5 w-5 text-destructive" /> : <AlertTriangle className="h-5 w-5 text-destructive" />}
-      <p className="text-sm font-medium">{t(`errors.${apiErr?.kind ?? "unknown"}`)}</p>
+    <div role="alert" className={cn("flex flex-col items-center gap-3 rounded-lg border bg-muted/40 px-6 py-8 text-center", className)}>
+      {apiErr?.kind === "network" ? <CloudOff className="h-5 w-5 text-muted-foreground" aria-hidden /> : <AlertTriangle className="h-5 w-5 text-muted-foreground" aria-hidden />}
+      <p className="max-w-md text-sm text-muted-foreground">{t(`errors.${apiErr?.kind ?? "unknown"}`)}</p>
       {onRetry && (
         <Button variant="outline" size="sm" onClick={onRetry}>
           {t("common.retry")}

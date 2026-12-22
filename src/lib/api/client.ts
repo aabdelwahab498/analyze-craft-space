@@ -1,6 +1,6 @@
 /**
- * Centralized HTTP client for the future FastAPI backend.
- * Base URL comes from VITE_API_BASE_URL. No secrets are stored in the browser.
+ * Centralized HTTP client for the live Qararak backend.
+ * Base URL comes from VITE_QARARAK_API_URL, else the coded live URL. No secrets are stored in the browser.
  * Failed requests are surfaced as ApiError — never replaced with mock data.
  */
 
@@ -27,10 +27,12 @@ export class ApiError extends Error {
   }
 }
 
+// `||`, not `??`: an empty variable must still fall back to the live service.
+const QARARAK_API_URL = import.meta.env.VITE_QARARAK_API_URL || "https://qararak-api.95-217-126-241.sslip.io";
+
 export function getApiBaseUrl(): string | null {
-  const raw = import.meta.env["VITE_API_BASE_URL"] as string | undefined;
-  if (!raw || !raw.trim()) return null;
-  return raw.replace(/\/+$/, "");
+  const raw = QARARAK_API_URL.trim();
+  return raw ? raw.replace(/\/+$/, "") : null;
 }
 
 export function isApiConfigured(): boolean {
@@ -48,7 +50,7 @@ export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Pr
   if (!base) {
     throw new ApiError(
       "not_configured",
-      "No backend is configured. Set VITE_API_BASE_URL to connect the FastAPI service.",
+      "No backend is configured. Set VITE_QARARAK_API_URL to connect the Qararak service.",
     );
   }
 

@@ -1,6 +1,7 @@
 import type { Dictionary } from "../types";
 import { arPlatform } from "./ar.platform";
 import { arStrategic } from "./ar.strategic";
+import { arLive } from "./ar.live";
 import { arSources } from "./ar.sources";
 
 /** Arabic dictionary. Technical identifiers (URLs, env vars, API names) stay in Latin script. */
@@ -67,13 +68,13 @@ export const ar: Dictionary = {
     auth: "الخادم متاح — يلزم تسجيل الدخول",
     unavailable: "الخادم غير متاح",
     connected: "الخادم متصل",
-    tooltip: "الاتصال بخدمة التحليل FastAPI ‏(VITE_API_BASE_URL).",
+    tooltip: "الاتصال بخدمة تحليل قرارك الحية.",
     notConnectedTitle: "مساحة تجريبية",
     notConnectedText: "تعرض هذه النسخة التجريبية خطوات العمل والواجهة؛ ولا تتم محاكاة أي نتائج. بيانات التحليل الحية غير متصلة بعد، ويتطلب تشغيلها ربط الخدمة في النسخة الإنتاجية.",
   },
   errors: {
-    not_configured: "لم يتم إعداد خادم خلفي. اضبط VITE_API_BASE_URL لربط خدمة التحليل.",
-    network: "تعذّر الوصول إلى الخادم. تحقّق من الاتصال وحاول مرة أخرى.",
+    not_configured: "هذا الجزء غير متصل بالخدمة الحية بعد.",
+    network: "تعذّر الوصول إلى البيانات الحية الآن. بقية الصفحة تعمل — حاول مرة أخرى بعد قليل.",
     unauthorized: "لم تسجّل الدخول أو انتهت صلاحية الجلسة.",
     forbidden: "ليست لديك صلاحية لتنفيذ هذا الإجراء.",
     not_found: "السجل المطلوب غير موجود.",
@@ -372,7 +373,7 @@ export const ar: Dictionary = {
     contentLanguages: "لغات المحتوى",
     contentLanguagesDesc: "اللغات التي قد تستخدمها التحليلات والمصادر. لم تُختبر أيٌّ منها مع خادم متصل بعد.",
     api: "اتصال API",
-    apiDesc: "يُضبط عبر متغير البيئة VITE_API_BASE_URL. لا تُخزَّن أي أسرار في المتصفح.",
+    apiDesc: "يستخدم VITE_QARARAK_API_URL عند ضبطه، وإلا خدمة قرارك الحية. لا تُخزَّن أي أسرار في المتصفح.",
     baseUrl: "عنوان URL الأساسي",
     notConfigured: "غير مُهيّأ",
     status: "الحالة",
@@ -380,4 +381,5 @@ export const ar: Dictionary = {
   ...arPlatform,
   ...arSources,
   ...arStrategic,
+  ...arLive,
 };

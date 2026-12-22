@@ -1,10 +1,14 @@
 import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { PageHeader } from "@/components/common/ui-states";
+import { ApiErrorState, PageHeader } from "@/components/common/ui-states";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ReportSections } from "@/features/live/LiveViews";
+import { analysesQueries } from "@/lib/api/analyses";
 import { ContentLanguageSelect } from "@/features/analysis-wizard/steps";
 import { DICTIONARIES, translate, useI18n } from "@/i18n";
 import { CONTENT_LANGUAGES, type Locale } from "@/i18n/config";
@@ -55,6 +59,10 @@ function Reports() {
   // Report labels come from the report language's dictionary, independent of UI language.
   const rDict = reportLang in DICTIONARIES ? DICTIONARIES[reportLang as Locale] : null;
   const rt = (k: TKey) => (rDict ? translate(rDict, k) : t(k));
+  const list = useQuery(analysesQueries.list());
+  const items = list.data?.items ?? [];
+  const [picked, setPicked] = useState<string | null>(null);
+  const current = items.find((a) => a.id === picked) ?? items[0];
 
   return (
     <div className="space-y-6">
@@ -68,7 +76,16 @@ function Reports() {
         }
       />
       <Card>
-        <CardContent className="grid gap-4 pt-6 md:grid-cols-[260px_1fr] md:items-start">
+        <CardContent className="grid gap-4 pt-6 md:grid-cols-[260px_260px_1fr] md:items-start">
+          <div className="space-y-1.5">
+            <Label htmlFor="report-analysis">{t("live.analysis")}</Label>
+            <Select value={current?.id ?? ""} onValueChange={setPicked} disabled={items.length === 0}>
+              <SelectTrigger id="report-analysis"><SelectValue placeholder={t("live.chooseAnalysis")} /></SelectTrigger>
+              <SelectContent>
+                {items.map((a) => <SelectItem key={a.id} value={a.id}><bdi>{a.title}</bdi></SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
           <div className="space-y-1.5">
             <Label htmlFor="report-lang">{t("reports.reportLanguage")}</Label>
             <ContentLanguageSelect id="report-lang" value={reportLang} onChange={(v) => setReportLang(v ?? locale)} />
@@ -77,6 +94,17 @@ function Reports() {
         </CardContent>
       </Card>
       {!rDict && <p className="rounded-md border border-warning/40 bg-warning/10 p-3 text-xs">{t("reports.languageUnavailable")}</p>}
+      {list.isError && <ApiErrorState error={list.error} onRetry={() => list.refetch()} />}
+      {current && (
+        <Card>
+          <CardHeader className="border-b">
+            <p className="font-mono text-xs uppercase text-muted-foreground">{t("live.reportLive")}</p>
+            <CardTitle dir="auto">{current.title}</CardTitle>
+          </CardHeader>
+          <CardContent className="p-0"><ReportSections id={current.id} language={reportLang} /></CardContent>
+        </Card>
+      )}
+      {!current && (
       <Card lang={rDict ? reportLang : locale} dir={rDict ? meta?.dir : undefined}>
         <CardHeader className="border-b">
           <p className="font-mono text-xs uppercase text-muted-foreground">{rt("reports.preview")}</p>
@@ -94,6 +122,7 @@ function Reports() {
           ))}
         </CardContent>
       </Card>
+      )}
       <ResearcherSources />
       <Card>
         <CardHeader>

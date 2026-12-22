@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { analysesQueries } from "@/lib/api/analyses";
+import { platformQueries } from "@/lib/api/platform";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useI18n } from "@/i18n";
@@ -9,7 +9,7 @@ export type BackendState = "not_configured" | "checking" | "auth" | "unavailable
 
 export function useBackendState(): BackendState {
   const configured = isApiConfigured();
-  const q = useQuery(analysesQueries.list());
+  const q = useQuery(platformQueries.health());
   if (!configured) return "not_configured";
   if (q.isPending) return "checking";
   if (q.isError) {

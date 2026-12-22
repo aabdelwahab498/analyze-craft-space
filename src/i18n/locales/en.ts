@@ -1,5 +1,6 @@
 import { enPlatform } from "./en.platform";
 import { enStrategic } from "./en.strategic";
+import { enLive } from "./en.live";
 import { enSources } from "./en.sources";
 
 /** English (source) dictionary. Every other locale must match this shape. */
@@ -66,13 +67,13 @@ export const en = {
     auth: "Backend reachable — sign-in required",
     unavailable: "Backend unavailable",
     connected: "Backend connected",
-    tooltip: "Connection to the FastAPI analysis service (VITE_API_BASE_URL).",
+    tooltip: "Connection to the live Qararak analysis service.",
     notConnectedTitle: "Demo workspace",
     notConnectedText: "This demo presents the workflow and interface; no results are simulated. Live analysis data is not connected yet and requires connection in the production deployment.",
   },
   errors: {
-    not_configured: "No backend is configured. Set VITE_API_BASE_URL to connect the analysis service.",
-    network: "The backend could not be reached. Check the connection and try again.",
+    not_configured: "This part is not connected to the live service yet.",
+    network: "Live data can't be reached right now. The rest of the page still works — please try again in a moment.",
     unauthorized: "You are not signed in or your session has expired.",
     forbidden: "You do not have permission to perform this action.",
     not_found: "The requested record was not found.",
@@ -371,7 +372,7 @@ export const en = {
     contentLanguages: "Content languages",
     contentLanguagesDesc: "Languages that analyses and sources may use. None have been tested with a connected backend yet.",
     api: "API connection",
-    apiDesc: "Set via the VITE_API_BASE_URL environment variable. No secrets are stored in the browser.",
+    apiDesc: "Uses VITE_QARARAK_API_URL when set, otherwise the live Qararak service. No secrets are stored in the browser.",
     baseUrl: "Base URL",
     notConfigured: "not configured",
     status: "Status",
@@ -379,4 +380,5 @@ export const en = {
   ...enPlatform,
   ...enSources,
   ...enStrategic,
+  ...enLive,
 };

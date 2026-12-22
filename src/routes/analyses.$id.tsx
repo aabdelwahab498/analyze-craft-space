@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ApiErrorState, LoadingState, PageHeader, StatusBadge } from "@/components/common/ui-states";
 import { analysesQueries } from "@/lib/api/analyses";
 import { ApiError, isApiConfigured } from "@/lib/api/client";
+import { RankingTable, ReportSections } from "@/features/live/LiveViews";
 import { useI18n } from "@/i18n";
 import { contentLanguageName } from "@/i18n/config";
 import type { TKey } from "@/i18n/types";
@@ -77,6 +78,14 @@ function AnalysisDetails() {
           </Card>
         ))}
       </div>
+      <Card>
+        <CardHeader className="pb-3"><CardTitle className="text-base">{t("details.sections.results")}</CardTitle></CardHeader>
+        <CardContent><RankingTable a={a} /></CardContent>
+      </Card>
+      <Card>
+        <CardHeader className="border-b"><CardTitle className="text-base">{t("live.report")}</CardTitle></CardHeader>
+        <CardContent className="p-0"><ReportSections id={a.id} /></CardContent>
+      </Card>
     </div>
   );
 }
